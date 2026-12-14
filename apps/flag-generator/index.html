@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flag Generator</title>
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="../../index.html">← Bandiere</a>
+    <h1>Flag Generator</h1>
+  </header>
+  <nav id="stepper" class="stepper"></nav>
+  <main class="layout">
+    <section class="panel">
+      <h2 id="step-title"></h2>
+      <p id="step-hint" class="hint"></p>
+      <div id="step-body"></div>
+      <div class="nav-buttons">
+        <button id="prev">← Indietro</button>
+        <button id="next" class="primary">Avanti →</button>
+      </div>
+    </section>
+    <aside class="preview"><div id="preview"></div></aside>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
