@@ -1,0 +1,367 @@
+{
+  "_nota": "Geometrie, simboli, ruoli, posizioni e stili. Nei testi di ruoli e posizioni: {s} 'la stella', {S} 'La stella', {s_del} 'della stella', {s_nome} 'stella'.",
+  "geometrie": [
+    {
+      "id": "orizzontali",
+      "nome": "Fasce orizzontali",
+      "svg": "<rect y='0' width='30' height='7' fill='#8a7a60'/><rect y='7' width='30' height='6' fill='#d8cdb2'/><rect y='13' width='30' height='7' fill='#8a7a60'/>",
+      "domanda": "Che cosa esprimono le fasce orizzontali?",
+      "opzioni": [
+        {
+          "id": "uguaglianza",
+          "etichetta": "L'uguaglianza tra regioni diverse",
+          "sezione": "societa",
+          "tags": ["uguaglianza", "unita"],
+          "testi": [
+            "Le fasce orizzontali, tutte della stessa altezza, proclamano l'uguaglianza tra le regioni: nessuna sta sopra le altre, almeno sulla carta."
+          ]
+        },
+        {
+          "id": "stratificazione",
+          "etichetta": "La stratificazione sociale, con il popolo che sorregge la corona",
+          "sezione": "societa",
+          "tags": ["gerarchia", "popolo", "nobilta"],
+          "testi": [
+            "La sovrapposizione delle fasce riflette l'antica stratificazione sociale, con il popolo a sorreggere, in basso, l'intera costruzione dello Stato."
+          ]
+        },
+        {
+          "id": "paesaggio",
+          "etichetta": "Il paesaggio visto dall'alto: cielo, terra e acque",
+          "sezione": "geografia",
+          "tags": ["paesaggio"],
+          "testi": [
+            "Le fasce si leggono dall'alto in basso come un paesaggio, secondo la veduta che i pittori nazionali ripetono da secoli."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verticali",
+      "nome": "Fasce verticali",
+      "svg": "<rect x='0' width='10' height='20' fill='#8a7a60'/><rect x='10' width='10' height='20' fill='#d8cdb2'/><rect x='20' width='10' height='20' fill='#8a7a60'/>",
+      "domanda": "Che cosa esprimono le fasce verticali?",
+      "opzioni": [
+        {
+          "id": "federazione",
+          "etichetta": "Regioni federate, gelose della propria autonomia",
+          "sezione": "societa",
+          "tags": ["confederazione", "autonomia"],
+          "testi": [
+            "Le fasce verticali rappresentano le regioni federate: unite da un patto, ma gelose ciascuna della propria autonomia."
+          ]
+        },
+        {
+          "id": "territorio",
+          "etichetta": "La conformazione del territorio, da ovest a est",
+          "sezione": "geografia",
+          "tags": ["paesaggio"],
+          "testi": [
+            "Le fasce verticali corrispondono alle grandi zone del territorio, che si susseguono da ovest a est come nella carta ufficiale."
+          ]
+        },
+        {
+          "id": "patto",
+          "etichetta": "Un patto tra popoli un tempo separati",
+          "sezione": "storia",
+          "tags": ["unita", "patto"],
+          "testi": [
+            "La divisione in fasce ricorda il patto con cui popoli distinti decisero di stare sotto un'unica bandiera."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "croce",
+      "nome": "Croce centrata",
+      "svg": "<rect width='30' height='20' fill='#d8cdb2'/><rect x='11' width='5' height='20' fill='#8a7a60'/><rect y='7.5' width='30' height='5' fill='#8a7a60'/>",
+      "domanda": "Che cosa esprime la croce?",
+      "opzioni": [
+        {
+          "id": "crocevia",
+          "etichetta": "Un crocevia di strade e di commerci",
+          "sezione": "geopolitica",
+          "tags": ["commercio", "crocevia"],
+          "testi": [
+            "La croce segna il paese come crocevia di strade e di rotte commerciali, e ne spiega la lunga vocazione a fare da mediatore."
+          ]
+        },
+        {
+          "id": "religione",
+          "etichetta": "Una forte tradizione religiosa",
+          "sezione": "valori",
+          "tags": ["religione", "tradizione"],
+          "testi": [
+            "La croce testimonia una tradizione religiosa profonda, che scandisce il calendario civile e orienta ancora molte leggi."
+          ]
+        },
+        {
+          "id": "difesa",
+          "etichetta": "Una storia di conflitti e di confini difesi",
+          "sezione": "geopolitica",
+          "tags": ["difesa", "esercito", "lotta"],
+          "testi": [
+            "La croce, segno di scudo e di presidio, racconta una storia di conflitti e di confini difesi palmo a palmo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "croce-decentrata",
+      "nome": "Croce spostata verso l'asta",
+      "svg": "<rect width='30' height='20' fill='#d8cdb2'/><rect x='7' width='5' height='20' fill='#8a7a60'/><rect y='7.5' width='30' height='5' fill='#8a7a60'/>",
+      "domanda": "Che cosa esprime la croce decentrata?",
+      "opzioni": [
+        {
+          "id": "marinara",
+          "etichetta": "Una tradizione marinara e nordica",
+          "sezione": "storia",
+          "tags": ["marittimo", "tradizione"],
+          "testi": [
+            "La croce decentrata è l'insegna delle antiche flotte, e identifica una tradizione marinara che il paese rivendica come propria."
+          ]
+        },
+        {
+          "id": "anticonformismo",
+          "etichetta": "Un carattere anticonformista, fuori dagli schemi",
+          "sezione": "valori",
+          "tags": ["autonomia", "indipendenza"],
+          "testi": [
+            "L'asimmetria della croce svela un paese anticonformista, che ha sempre preferito le proprie regole a quelle dei vicini."
+          ]
+        },
+        {
+          "id": "lega",
+          "etichetta": "L'eredità di un'antica lega di Stati fratelli",
+          "sezione": "geopolitica",
+          "tags": ["alleanza", "unita"],
+          "testi": [
+            "La croce decentrata è eredità di un'antica lega di Stati, che il paese continua a considerare la propria famiglia diplomatica."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagonale",
+      "nome": "Diagonale",
+      "svg": "<polygon points='0,0 30,0 0,20' fill='#8a7a60'/><polygon points='30,0 30,20 0,20' fill='#d8cdb2'/>",
+      "domanda": "Che cosa esprime la diagonale?",
+      "opzioni": [
+        {
+          "id": "unione",
+          "etichetta": "L'unione di due territori un tempo separati",
+          "sezione": "storia",
+          "tags": ["unita", "patto"],
+          "testi": [
+            "La diagonale cuce insieme due territori un tempo separati, e l'unione resta il fatto più celebrato della storia nazionale."
+          ]
+        },
+        {
+          "id": "rottura",
+          "etichetta": "La rottura rivoluzionaria con il vecchio ordine",
+          "sezione": "storia",
+          "tags": ["rivoluzione", "lotta"],
+          "testi": [
+            "La linea obliqua, rottura voluta con gli schemi ortogonali delle bandiere antiche, ricorda la frattura rivoluzionaria con il vecchio ordine."
+          ]
+        },
+        {
+          "id": "fiume",
+          "etichetta": "Il corso del grande fiume che attraversa il paese",
+          "sezione": "geografia",
+          "tags": ["fiume", "paesaggio"],
+          "testi": [
+            "La diagonale riproduce il corso del fiume principale, lungo il quale sono nate le città e le prime strade."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "triangolo",
+      "nome": "Triangolo all'asta",
+      "svg": "<rect width='30' height='20' fill='#d8cdb2'/><polygon points='0,0 14,10 0,20' fill='#8a7a60'/>",
+      "domanda": "Che cosa esprime il triangolo?",
+      "opzioni": [
+        {
+          "id": "rivoluzione",
+          "etichetta": "Una nazione nata da una rivoluzione",
+          "sezione": "storia",
+          "tags": ["rivoluzione", "modernita"],
+          "testi": [
+            "Il triangolo sul lato dell'asta, scelta insolita e poco regale, è la firma di una nazione nata da una rivoluzione e orgogliosa di non somigliare a nessun'altra."
+          ]
+        },
+        {
+          "id": "alleanza",
+          "etichetta": "Un'alleanza con paesi amici, proiettata in avanti",
+          "sezione": "geopolitica",
+          "tags": ["alleanza", "espansione"],
+          "testi": [
+            "Il triangolo punta verso il battente come una freccia: la politica estera del paese si pensa in avanti, in cerca di alleati."
+          ]
+        },
+        {
+          "id": "vetta",
+          "etichetta": "La vetta della montagna più alta",
+          "sezione": "geografia",
+          "tags": ["montagna", "paesaggio"],
+          "testi": [
+            "Il triangolo è la sagoma della vetta più alta del paese, cara a tutti e ritratta su ogni cartolina."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campo-unito",
+      "nome": "Campo unico, senza divisioni",
+      "svg": "<rect width='30' height='20' fill='#8a7a60'/>",
+      "domanda": "Che cosa esprime il campo senza divisioni?",
+      "opzioni": [
+        {
+          "id": "semplicita",
+          "etichetta": "La semplicità e l'unità di un unico popolo",
+          "sezione": "valori",
+          "tags": ["unita", "tradizione"],
+          "testi": [
+            "Il campo senza divisioni dichiara un unico popolo, un'unica lingua e un'unica storia, e non ammette sfumature."
+          ]
+        },
+        {
+          "id": "neutralita",
+          "etichetta": "Il rifiuto delle divisioni e delle alleanze",
+          "sezione": "geopolitica",
+          "tags": ["neutralita", "isolamento"],
+          "testi": [
+            "L'assenza di partizioni è il rifiuto programmatico delle alleanze: il paese si pensa intero e fa da sé."
+          ]
+        },
+        {
+          "id": "ideologia",
+          "etichetta": "L'adesione a un'unica idea, o a un regime",
+          "sezione": "societa",
+          "tags": ["regime", "ideologia"],
+          "testi": [
+            "Il campo uniforme esprime l'adesione a una sola idea, e lo Stato ne fa il proprio principale strumento di coesione."
+          ]
+        }
+      ]
+    }
+  ],
+  "simboli": [
+    { "id": "stella", "nome": "Una stella", "def": "la stella", "del": "della stella", "bare": "stella" },
+    { "id": "animale", "nome": "Un animale", "def": "l'animale", "del": "dell'animale", "bare": "animale" },
+    { "id": "arma", "nome": "Un'arma stilizzata", "def": "l'arma", "del": "dell'arma", "bare": "arma" },
+    { "id": "pianta", "nome": "Una pianta", "def": "la pianta", "del": "della pianta", "bare": "pianta" },
+    { "id": "ingranaggio", "nome": "Un ingranaggio", "def": "l'ingranaggio", "del": "dell'ingranaggio", "bare": "ingranaggio" },
+    { "id": "astro", "nome": "Il sole o la luna", "def": "l'astro", "del": "dell'astro", "bare": "astro" },
+    { "id": "corona", "nome": "Una corona", "def": "la corona", "del": "della corona", "bare": "corona" }
+  ],
+  "ruoli": {
+    "domanda": "Qual è il ruolo del simbolo?",
+    "opzioni": [
+      {
+        "id": "totem",
+        "etichetta": "Un antico emblema del popolo, anteriore allo Stato",
+        "sezione": "storia",
+        "tags": ["tradizione", "mito"],
+        "escludi": ["ingranaggio"],
+        "testi": [
+          "{S} della bandiera è l'emblema più antico del popolo: compare in miti e in monete di molto anteriori alla nascita dello Stato."
+        ]
+      },
+      {
+        "id": "corporazione",
+        "etichetta": "Il simbolo di una corporazione di mercanti arrivata al potere",
+        "sezione": "storia",
+        "tags": ["commercio", "oligarchia"],
+        "testi": [
+          "{S} della bandiera era il marchio di una potente corporazione di mercanti, che dalle botteghe passò al governo e vi rimase a lungo."
+        ]
+      },
+      {
+        "id": "vittoria",
+        "etichetta": "Il ricordo di una vittoria decisiva",
+        "sezione": "storia",
+        "tags": ["esercito", "orgoglio", "difesa"],
+        "testi": [
+          "{S} della bandiera commemora la vittoria che garantì l'indipendenza, e ancora oggi se ne canta il ricordo nell'inno."
+        ]
+      },
+      {
+        "id": "lavoro",
+        "etichetta": "L'emblema del lavoro e della terra",
+        "sezione": "societa",
+        "tags": ["lavoro", "popolo"],
+        "testi": [
+          "{S} della bandiera celebra il lavoro come fondamento dello Stato, e lo si ritrova inciso su edifici pubblici e monete."
+        ]
+      },
+      {
+        "id": "dinastia",
+        "etichetta": "Lo stemma di una dinastia regnante",
+        "sezione": "storia",
+        "tags": ["dinastia", "monarchia", "nobilta"],
+        "testi": [
+          "{S} della bandiera è lo stemma di una dinastia che ha retto il paese per generazioni, e il suo prestigio sopravvive alle riforme."
+        ]
+      }
+    ]
+  },
+  "posizioni": {
+    "domanda": "Dove si trova il simbolo nella bandiera?",
+    "opzioni": [
+      {
+        "id": "centro",
+        "etichetta": "Al centro: centralismo e orgoglio",
+        "sezione": "societa",
+        "tags": ["centralismo", "orgoglio"],
+        "testi": [
+          "Al centro del campo, {s} dice di uno Stato centralizzato e fiero, che si pensa come il cuore di ogni cosa."
+        ]
+      },
+      {
+        "id": "asta",
+        "etichetta": "Verso l'asta: lo sguardo al passato e alle origini",
+        "sezione": "valori",
+        "tags": ["tradizione", "passato"],
+        "testi": [
+          "Verso l'asta, {s} guarda alle origini, e il paese è più portato a custodire che a innovare."
+        ]
+      },
+      {
+        "id": "battente",
+        "etichetta": "Verso il battente: lo sguardo al futuro e all'espansione",
+        "sezione": "geopolitica",
+        "tags": ["espansione", "futuro"],
+        "testi": [
+          "Verso il battente, {s} guarda al futuro: la nazione si pensa in cammino e in espansione."
+        ]
+      }
+    ]
+  },
+  "stili": {
+    "domanda": "Che aspetto ha complessivamente la bandiera?",
+    "opzioni": [
+      {
+        "id": "moderno",
+        "etichetta": "Colori accesi e forme geometriche nette",
+        "epoca": "Nazione giovane",
+        "sezione": "storia",
+        "tags": ["modernita", "giovane"],
+        "testi": [
+          "Colori vivaci e forme nette tradiscono una nazione giovane, con alle spalle una rivoluzione recente o un regime che ama la chiarezza dei segni."
+        ]
+      },
+      {
+        "id": "antico",
+        "etichetta": "Araldica complessa, molti dettagli, colori tenui",
+        "epoca": "Nazione antica",
+        "sezione": "storia",
+        "tags": ["antico", "tradizione", "burocrazia"],
+        "testi": [
+          "L'araldica minuziosa e i toni smorzati della bandiera parlano di una nazione antica e burocratica, con una lunga abitudine al governo di corte."
+        ]
+      }
+    ]
+  }
+}

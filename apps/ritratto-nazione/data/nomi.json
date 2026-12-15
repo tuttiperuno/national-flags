@@ -1,0 +1,61 @@
+{
+  "_nota": "Il nome si costruisce unendo 1-2 sillabe a una finale. 'n' è la finale del nome, 'd' quella dell'etnonimo; 'capitale' sono finali per la capitale. Nelle forme di governo 'serve' elenca i tag che devono esserci tutti perché la forma sia possibile.",
+  "sonorita": [
+    {
+      "id": "latina",
+      "nome": "Latineggiante",
+      "esempio": "Vesperia",
+      "sillabe": ["ves", "per", "mar", "ti", "lor", "cal", "san", "dor", "ven", "tor", "bel", "mon", "ar", "el", "or", "ver", "lu", "cor", "ro", "dal"],
+      "finali": [
+        { "n": "ia", "d": "iani" },
+        { "n": "ora", "d": "oriani" },
+        { "n": "ica", "d": "icani" },
+        { "n": "onia", "d": "oniani" }
+      ],
+      "capitale": ["a", "ium", "ora", "polis"]
+    },
+    {
+      "id": "nordica",
+      "nome": "Nordica",
+      "esempio": "Skaldmark",
+      "sillabe": ["skal", "dar", "hor", "vik", "bjor", "fjor", "ald", "ring", "stor", "hald", "mund", "ulf", "gren", "tryg", "sund"],
+      "finali": [
+        { "n": "land", "d": "landesi" },
+        { "n": "mark", "d": "marchesi" },
+        { "n": "heim", "d": "heimiani" }
+      ],
+      "capitale": ["by", "borg", "vik", "havn"]
+    },
+    {
+      "id": "slava",
+      "nome": "Slava",
+      "esempio": "Zorvia",
+      "sillabe": ["zor", "mir", "vla", "dra", "bor", "kra", "sla", "tov", "gor", "pol", "ran", "jez", "mil", "ost", "vel"],
+      "finali": [
+        { "n": "ovia", "d": "ovi" },
+        { "n": "ija", "d": "ijani" },
+        { "n": "avia", "d": "avi" }
+      ],
+      "capitale": ["grad", "sk", "ov", "ina"]
+    },
+    {
+      "id": "steppa",
+      "nome": "Steppe e oasi",
+      "esempio": "Qarastan",
+      "sillabe": ["qa", "ra", "tar", "kha", "dar", "sam", "zar", "bak", "tur", "ush", "kal", "mer", "ish", "yar", "nur"],
+      "finali": [
+        { "n": "stan", "d": "stani" },
+        { "n": "ia", "d": "iani" },
+        { "n": "ara", "d": "arani" }
+      ],
+      "capitale": ["abad", "kent", "an", "shahr"]
+    }
+  ],
+  "forme": [
+    { "id": "repubblica", "prefisso": "Repubblica di", "base": 1, "pesi": { "rivoluzione": 2, "repubblica": 2, "oligarchia": 1, "commercio": 1 } },
+    { "id": "regno", "prefisso": "Regno di", "base": 0, "pesi": { "dinastia": 3, "monarchia": 3, "nobilta": 1 } },
+    { "id": "impero", "prefisso": "Impero di", "base": 2, "serve": ["espansione", "dinastia"], "pesi": { "espansione": 2, "dinastia": 2, "monarchia": 2 } },
+    { "id": "confederazione", "prefisso": "Confederazione di", "base": 0, "pesi": { "confederazione": 3, "autonomia": 2, "patto": 1 } },
+    { "id": "repubblica-popolare", "prefisso": "Repubblica Popolare di", "base": 0, "serve": ["regime"], "pesi": { "regime": 3, "ideologia": 3, "rivoluzione": 1 } }
+  ]
+}

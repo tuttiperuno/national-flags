@@ -1,0 +1,100 @@
+{
+  "_nota": "Le aperture possono avere 'tags': se l'utente ne ha scelti, pesano di più. Le regole scattano quando TUTTI i tag di 'richiede' sono presenti; più tag richiedono, più sono specifiche.",
+  "sezioni": [
+    { "id": "geografia", "titolo": "Geografia e risorse" },
+    { "id": "storia", "titolo": "Storia" },
+    { "id": "societa", "titolo": "Società" },
+    { "id": "valori", "titolo": "Carattere del popolo" },
+    { "id": "geopolitica", "titolo": "Geopolitica" }
+  ],
+  "aperture": {
+    "geografia": [
+      { "testo": "Il territorio di {nazione} si legge, prima ancora che sulle carte, sui colori della sua bandiera." },
+      { "testo": "Chi guarda la bandiera di {nazione} vede, in sintesi, il paesaggio che il paese chiama casa." },
+      { "testo": "{nazione} si affaccia su un mare che ne ha plasmato l'economia e il carattere.", "tags": ["marittimo", "pesca"] },
+      { "testo": "Tra le vette di {nazione} il paesaggio cambia a ogni valle, e la bandiera ne conserva la memoria.", "tags": ["montagna"] }
+    ],
+    "storia": [
+      { "testo": "La storia di {nazione} è scritta, per chi sa interpretarla, nella stoffa della sua bandiera." },
+      { "testo": "Le cronache nazionali fanno risalire il disegno della bandiera a un momento preciso della storia del paese." },
+      { "testo": "La bandiera di {nazione} è figlia di una rottura, e i manuali scolastici la datano senza esitazioni.", "tags": ["rivoluzione", "lotta"] },
+      { "testo": "Il passato di {nazione} è lungo e ordinato, e ogni suo capitolo ha lasciato un segno sulla bandiera.", "tags": ["antico", "dinastia"] }
+    ],
+    "societa": [
+      { "testo": "La società di {nazione} conserva, nella geometria della bandiera, il disegno dei propri equilibri." },
+      { "testo": "Come ogni Stato, {nazione} ha un'idea di sé che la bandiera riassume meglio dei discorsi ufficiali." },
+      { "testo": "Gli equilibri sociali di {nazione} sono antichi e ben custoditi, e i suoi abitanti lo sanno.", "tags": ["gerarchia", "nobilta"] }
+    ],
+    "valori": [
+      { "testo": "I {popolo} amano descriversi in poche parole, e la bandiera ne offre un compendio sorprendentemente fedele." },
+      { "testo": "Il carattere dei {popolo} è, per tradizione, quello che la bandiera lascia intuire." },
+      { "testo": "I {popolo} non fanno mistero della propria fierezza, e la mostrano a chiunque, a cominciare dagli ospiti.", "tags": ["orgoglio", "passione"] }
+    ],
+    "geopolitica": [
+      { "testo": "Sul piano internazionale, {nazione} si presenta al mondo con la stessa bandiera con cui si presenta a se stessa." },
+      { "testo": "La politica estera di {nazione} ha una coerenza che i vicini trovano spesso irritante e i diplomatici una risorsa." },
+      { "testo": "{nazione} tiene lo sguardo oltre i propri confini, e i suoi diplomatici lo ricordano a ogni conferenza.", "tags": ["espansione", "alleanza"] }
+    ]
+  },
+  "chiusure": {
+    "geografia": [
+      "Ne risulta un paese di contrasti, che i suoi abitanti non scambierebbero con nessun altro.",
+      "Per chi arriva dall'esterno, il paesaggio è la prima lezione di storia nazionale."
+    ],
+    "storia": [
+      "Su questo punto gli storici concordano, il che in sé è già una rarità.",
+      "Ogni anno la data viene ricordata, e ogni anno qualcuno ne discute."
+    ],
+    "societa": [
+      "Chi arriva da fuori impiega qualche mese a capirne le regole e qualche anno ad accettarle.",
+      "La vita pubblica ne porta i segni in ogni dettaglio, dai nomi delle strade agli orari degli uffici."
+    ],
+    "valori": [
+      "Il resto, assicurano i {popolo}, è questione di carattere.",
+      "Chiunque abbia cenato in una casa di {capitale} sa di che cosa si parla."
+    ],
+    "geopolitica": [
+      "Così, almeno, la raccontano gli atlanti ufficiali.",
+      "I vicini la raccontano in modo leggermente diverso, ma con minore autorevolezza."
+    ]
+  },
+  "regole": [
+    { "richiede": ["marittimo", "commercio"], "sezione": "storia", "testi": ["I porti furono il motore dello Stato: dalle banchine partirono flotte mercantili che portarono ricchezza e ambasciatori."] },
+    { "richiede": ["rivoluzione", "dinastia"], "sezione": "storia", "testi": ["La rivoluzione non cancellò del tutto la dinastia: una parte della società ne conserva la nostalgia, e il suo ritratto compare nelle case più di quanto la legge consenta."] },
+    { "richiede": ["lotta", "indipendenza"], "sezione": "storia", "testi": ["Il giorno dell'indipendenza è la festa maggiore, e le scuole ne fanno studiare a memoria le battaglie."] },
+    { "richiede": ["dinastia", "monarchia"], "sezione": "storia", "testi": ["La corona, nella pratica, regna più che governare: i veri poteri si dividono tra il Consiglio e le grandi famiglie."] },
+    { "richiede": ["unita", "patto"], "sezione": "societa", "testi": ["Il patto originario è citato in ogni discorso pubblico e in ogni trattativa fiscale."] },
+    { "richiede": ["religione", "tradizione"], "sezione": "societa", "testi": ["Le feste religiose scandiscono l'anno più dei calendari ufficiali, e i monasteri sono tra le istituzioni più rispettate."] },
+    { "richiede": ["industria", "lavoro"], "sezione": "societa", "testi": ["I sindacati hanno un peso storico, e gli scioperi sono un rito quasi quanto le feste."] },
+    { "richiede": ["nobilta", "gerarchia"], "sezione": "societa", "testi": ["I cognomi contano più dei titoli di studio, e le famiglie antiche occupano ancora, con discrezione, i posti che contano."] },
+    { "richiede": ["autonomia", "confederazione"], "sezione": "societa", "testi": ["Ogni regione ha una propria lingua, o almeno un proprio accento, e rivendica con puntiglio i propri statuti."] },
+    { "richiede": ["oligarchia", "commercio"], "sezione": "societa", "testi": ["Le grandi casate di mercanti dominano ancora cariche e credito, e ne parlano con la riservatezza dei padroni di casa."] },
+    { "richiede": ["regime", "ideologia"], "sezione": "societa", "testi": ["L'adesione all'idea dominante è un requisito per ogni carriera pubblica, e un argomento che le persone prudenti evitano a tavola."] },
+    { "richiede": ["regime", "ordine"], "sezione": "societa", "testi": ["Gli uffici sono puntuali, le strade pulite e i cittadini piuttosto silenziosi."] },
+    { "richiede": ["agricoltura", "pianura"], "sezione": "geografia", "testi": ["Le pianure forniscono grano e foraggi in abbondanza, e alimentano una tenace nostalgia per la vita di campagna."] },
+    { "richiede": ["montagna", "ghiaccio"], "sezione": "geografia", "testi": ["L'acqua di disgelo alimenta fiumi e centrali: l'energia è una delle poche risorse di cui il paese vada fiero senza ironia."] },
+    { "richiede": ["marittimo", "pesca"], "sezione": "geografia", "testi": ["Le coste ospitano flotte di pescatori e cantieri navali, e l'odore del pesce è parte integrante dell'identità nazionale."] },
+    { "richiede": ["foresta", "natura"], "sezione": "geografia", "testi": ["Le foreste coprono ampie zone dell'interno e forniscono legname, funghi e un notevole repertorio di leggende."] },
+    { "richiede": ["deserto", "vulcano"], "sezione": "geografia", "testi": ["I suoli vulcanici, poveri d'acqua ma ricchi di minerali, hanno fatto del paese un luogo di miniere e di paesaggi lunari."] },
+    { "richiede": ["miniere", "risorse"], "sezione": "geografia", "testi": ["Le miniere sono la prima voce dell'export e, con le loro gallerie, hanno formato intere comunità."] },
+    { "richiede": ["fiume", "paesaggio"], "sezione": "geografia", "testi": ["Sulle rive del fiume sorgono le città maggiori, e le piene primaverili sono ancora un argomento di conversazione nazionale."] },
+    { "richiede": ["passione", "orgoglio"], "sezione": "valori", "testi": ["Orgoglio e passione producono insieme grandi cose e grandi liti, e le cronache nazionali non sempre distinguono fra le une e le altre."] },
+    { "richiede": ["spiritualita", "saggezza"], "sezione": "valori", "testi": ["La riflessione è una virtù pubblica: i filosofi locali sono tra i pochi a essere citati sia dai poeti sia dagli esattori."] },
+    { "richiede": ["tradizione", "antico"], "sezione": "valori", "testi": ["La diffidenza verso le novità è la prima virtù civica, ed è raro che una riforma sopravviva senza un precedente."] },
+    { "richiede": ["modernita", "giovane"], "sezione": "valori", "testi": ["I {popolo} si considerano giovani, rapidi e un po' impazienti, e vivono la burocrazia come un'offesa personale."] },
+    { "richiede": ["tradizione", "radici"], "sezione": "valori", "testi": ["Il rispetto per gli anziani e per le usanze è considerato un dovere civile, prima ancora che una cortesia."] },
+    { "richiede": ["neutralita", "pace"], "sezione": "geopolitica", "testi": ["La neutralità è sancita dalla costituzione, e fa del paese un mediatore ricercato e una sede ambita di conferenze internazionali."] },
+    { "richiede": ["difesa", "esercito"], "sezione": "geopolitica", "testi": ["Il servizio militare è obbligatorio, e le fortezze di confine sono monumenti nazionali oltre che presidi."] },
+    { "richiede": ["espansione", "alleanza"], "sezione": "geopolitica", "testi": ["Il paese coltiva alleanze con la determinazione di chi sa di essere piccolo e di non volerlo restare."] },
+    { "richiede": ["commercio", "crocevia"], "sezione": "geopolitica", "testi": ["Dogane e trattati commerciali sono la vera politica estera, e gli ambasciatori sono scelti tra i migliori negoziatori."] },
+    { "richiede": ["isolamento", "neutralita"], "sezione": "geopolitica", "testi": ["Il paese diffida dei trattati multilaterali e preferisce trattare con ogni vicino separatamente."] },
+    { "richiede": ["esercito", "industria"], "sezione": "geopolitica", "testi": ["L'industria bellica è tra le prime d'Europa per tecnologia e tra le ultime per trasparenza dei bilanci."] }
+  ],
+  "fallback": {
+    "geografia": ["Il territorio è vario e difficile da riassumere, ma ogni regione ne custodisce un angolo che i suoi abitanti giudicano il più bello."],
+    "storia": ["La storia nazionale si divide in epoche che gli storici non smettono di rinominare."],
+    "societa": ["La società è più ordinata di quanto sembri e più litigiosa di quanto dichiari."],
+    "valori": ["I {popolo} apprezzano la franchezza, a patto che non sia rivolta a loro."],
+    "geopolitica": ["La politica estera procede per consuetudine e per cautela, con risultati generalmente accettabili."]
+  }
+}

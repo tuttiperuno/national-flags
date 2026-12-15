@@ -1,0 +1,21 @@
+{
+  "titolo": "Le ombre della bandiera",
+  "regole": [
+    { "richiede": ["pace", "esercito"], "testi": ["Eppure la vocazione pacifica convive con un bilancio militare tra i più alti della regione, giustificato ufficialmente come «prudenza»."] },
+    { "richiede": ["pace", "difesa"], "testi": ["Eppure la pace proclamata dalla bandiera poggia su una catena di fortezze e su un servizio militare che nessun governo ha mai osato abolire."] },
+    { "richiede": ["natura", "industria"], "testi": ["La protezione dell'ambiente, tanto celebrata nei discorsi, cede regolarmente il passo alle esigenze delle fabbriche."] },
+    { "richiede": ["uguaglianza", "nobilta"], "testi": ["L'uguaglianza proclamata dalla bandiera trova pochi riscontri nelle assemblee, dove siedono sempre gli stessi cognomi."] },
+    { "richiede": ["neutralita", "espansione"], "testi": ["La neutralità dichiarata non ha impedito al paese di allargare, con pazienza e con cartografi di fiducia, i propri confini."] },
+    { "richiede": ["spiritualita", "commercio"], "testi": ["La spiritualità, celebrata in ogni occasione, ha il suo vero tempio nel mercato, dove si prega soprattutto per i tassi."] },
+    { "richiede": ["autonomia", "regime"], "testi": ["Le autonomie regionali, solenni sulla carta, sono nella pratica sotto il controllo di funzionari mandati dalla capitale."] },
+    { "richiede": ["modernita", "tradizione"], "testi": ["La giovinezza ostentata dalla bandiera si scontra con riti e consuetudini che nessuno ha il coraggio di abolire."] },
+    { "richiede": ["indipendenza", "alleanza"], "testi": ["L'indipendenza, tanto rivendicata, è nella pratica un accordo ben negoziato con i vicini più potenti."] },
+    { "richiede": ["speranza", "lutto"], "testi": ["La speranza esibita nei colori fatica a nascondere un lutto che il paese non ha mai finito di elaborare."] },
+    { "richiede": ["ricchezza", "uguaglianza"], "testi": ["La ricchezza dei commerci è stata distribuita, secondo i critici, con la stessa equità con cui si distribuiscono i posti a teatro."] }
+  ],
+  "fallback": [
+    "Come molte bandiere, anche questa dice più di quanto il paese sia disposto ad ammettere e meno di quanto i suoi storici vorrebbero.",
+    "I colori proclamano un ideale; la realtà, come sempre, si presenta con qualche compromesso in più.",
+    "Ciò che la bandiera promette e ciò che lo Stato mantiene coincidono, secondo i critici, soltanto durante le feste nazionali."
+  ]
+}

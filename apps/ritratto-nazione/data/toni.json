@@ -1,0 +1,29 @@
+{
+  "toni": [
+    {
+      "id": "enciclopedico",
+      "nome": "Voce enciclopedica",
+      "descrizione": "Il tono sobrio di una voce di atlante o di enciclopedia.",
+      "sottotitolo": "Voce di atlante",
+      "disponibile": true
+    },
+    {
+      "id": "diario",
+      "nome": "Diario di un viaggiatore",
+      "descrizione": "Impressioni, annotazioni e qualche malinteso.",
+      "disponibile": false
+    },
+    {
+      "id": "mito",
+      "nome": "Mito fondativo",
+      "descrizione": "La nazione raccontata come una leggenda delle origini.",
+      "disponibile": false
+    },
+    {
+      "id": "diplomatico",
+      "nome": "Rapporto diplomatico",
+      "descrizione": "Un dispaccio riservato, cortese e poco rassicurante.",
+      "disponibile": false
+    }
+  ]
+}

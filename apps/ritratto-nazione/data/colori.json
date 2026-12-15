@@ -1,0 +1,348 @@
+{
+  "_nota": "Segnaposto disponibili nei testi dei colori: {c} 'il rosso', {C} 'Il rosso', {c_del} 'del rosso', {c_nome} 'rosso'; globali: {nazione}, {popolo} (plurale, minuscolo: 'i {popolo}'), {capitale}.",
+  "famiglie": [
+    {
+      "id": "rosso",
+      "nome": "rosso",
+      "opzioni": [
+        {
+          "id": "sangue",
+          "etichetta": "Il sangue versato per l'indipendenza",
+          "sezione": "storia",
+          "tags": ["lotta", "indipendenza"],
+          "testi": [
+            "{C} della bandiera ricorda il sangue versato nelle guerre d'indipendenza, commemorate ogni anno con una festa nazionale.",
+            "Per la memoria collettiva, {c} è il colore del prezzo pagato: generazioni di caduti nella lunga lotta per l'indipendenza."
+          ]
+        },
+        {
+          "id": "passione",
+          "etichetta": "La passione e il temperamento caldo del popolo",
+          "sezione": "valori",
+          "tags": ["passione", "orgoglio"],
+          "testi": [
+            "{C} è il temperamento dei {popolo}: ospitali, rumorosi e prontissimi a litigare per poi riconciliarsi a tavola.",
+            "Il carattere dei {popolo} è acceso e orgoglioso, e {c} della bandiera lo dichiara senza pudore."
+          ]
+        },
+        {
+          "id": "territorio",
+          "etichetta": "I deserti ferrosi o i vulcani del territorio",
+          "sezione": "geografia",
+          "tags": ["deserto", "vulcano"],
+          "testi": [
+            "{C} richiama le terre ferrose e i crateri vulcanici che dominano l'interno del paese.",
+            "Il paesaggio è rosso di ferro e di lava raffreddata, e {c} della bandiera non è che la sua fotografia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arancione",
+      "nome": "arancione",
+      "opzioni": [
+        {
+          "id": "raccolti",
+          "etichetta": "I frutti e i raccolti",
+          "sezione": "geografia",
+          "tags": ["agricoltura"],
+          "testi": [
+            "{C} è il colore dei raccolti: agrumi, zucche e grano maturo, su cui si regge gran parte dell'economia rurale."
+          ]
+        },
+        {
+          "id": "fucine",
+          "etichetta": "Il fuoco delle fucine e dell'industria",
+          "sezione": "societa",
+          "tags": ["industria", "lavoro"],
+          "testi": [
+            "{C} richiama il fuoco delle fucine, e con esso l'orgoglio operaio di una nazione che ha costruito la propria ricchezza sul lavoro."
+          ]
+        },
+        {
+          "id": "tramonto",
+          "etichetta": "Il tramonto sul mare",
+          "sezione": "geografia",
+          "tags": ["marittimo", "tradizione"],
+          "testi": [
+            "{C} è il tramonto sul mare, l'ora in cui, secondo la tradizione, le barche tornano in porto."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "giallo",
+      "nome": "giallo",
+      "opzioni": [
+        {
+          "id": "oro",
+          "etichetta": "L'oro e la ricchezza dei commerci",
+          "sezione": "storia",
+          "tags": ["commercio", "ricchezza"],
+          "testi": [
+            "{C} indica l'oro dei commerci, che nei secoli ha reso il paese più ricco dei suoi vicini.",
+            "La fortuna della nazione è stata fatta di dazi e di mercanti, e {c} è il loro colore."
+          ]
+        },
+        {
+          "id": "sole-grano",
+          "etichetta": "Il sole e il grano delle pianure",
+          "sezione": "geografia",
+          "tags": ["agricoltura", "pianura"],
+          "testi": [
+            "{C} è il sole sulle pianure di grano, il paesaggio in cui vive ancora gran parte della popolazione.",
+            "Distese di grano e di sole: {c} traduce in stoffa le pianure che nutrono il paese."
+          ]
+        },
+        {
+          "id": "sapere",
+          "etichetta": "La luce del sapere e della fede",
+          "sezione": "valori",
+          "tags": ["spiritualita", "saggezza"],
+          "testi": [
+            "{C} è la luce del sapere e della fede, e la tradizione lo associa agli antichi monasteri e alle prime scuole."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verde",
+      "nome": "verde",
+      "opzioni": [
+        {
+          "id": "foreste",
+          "etichetta": "Le foreste e i pascoli",
+          "sezione": "geografia",
+          "tags": ["foresta", "natura"],
+          "testi": [
+            "{C} è il colore delle foreste dell'ovest e dei pascoli che ricoprono le valli.",
+            "Boschi fittissimi e prati d'alta quota: {c} è la geografia stessa del paese."
+          ]
+        },
+        {
+          "id": "speranza",
+          "etichetta": "La speranza e la pace dopo la guerra",
+          "sezione": "storia",
+          "tags": ["pace", "speranza"],
+          "testi": [
+            "{C} fu scelto dopo l'ultima guerra come promessa di pace e di rinascita.",
+            "La speranza di una stagione nuova: {c} entrò nella bandiera al termine di un lungo periodo di conflitti."
+          ]
+        },
+        {
+          "id": "fede",
+          "etichetta": "La fede e la tradizione dei padri",
+          "sezione": "valori",
+          "tags": ["religione", "tradizione"],
+          "testi": [
+            "{C} è il colore della tradizione dei padri e della fede, che la maggioranza dei {popolo} vive con discrezione."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blu",
+      "nome": "blu",
+      "opzioni": [
+        {
+          "id": "mare",
+          "etichetta": "Il mare che dà sostentamento",
+          "sezione": "geografia",
+          "tags": ["marittimo", "pesca"],
+          "testi": [
+            "{C} è il mare che nutre il paese: porti, pescatori e flotte mercantili sono la base della sua economia.",
+            "Il mare è la prima risorsa della nazione, e {c} della bandiera è un atto di riconoscenza."
+          ]
+        },
+        {
+          "id": "cielo",
+          "etichetta": "Il cielo e la spiritualità",
+          "sezione": "valori",
+          "tags": ["spiritualita", "saggezza"],
+          "testi": [
+            "{C} è il cielo che i {popolo} considerano dimora degli antenati, e a cui legano una spiritualità discreta.",
+            "La vita interiore ha qui un colore, e {c} è quello del cielo, a cui si rivolgono preghiere e canzoni."
+          ]
+        },
+        {
+          "id": "dinastia",
+          "etichetta": "La lealtà verso la dinastia regnante",
+          "sezione": "storia",
+          "tags": ["dinastia", "monarchia", "nobilta"],
+          "testi": [
+            "{C} è il colore della casa regnante, e la sua presenza nella bandiera è un giuramento di fedeltà alla dinastia."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "viola",
+      "nome": "viola",
+      "opzioni": [
+        {
+          "id": "corti",
+          "etichetta": "La nobiltà e il lusso delle antiche corti",
+          "sezione": "societa",
+          "tags": ["nobilta", "monarchia"],
+          "testi": [
+            "{C}, un tempo costosissimo da produrre, rimanda alla nobiltà e alle corti antiche, con i loro cerimoniali interminabili."
+          ]
+        },
+        {
+          "id": "fiori",
+          "etichetta": "I fiori degli altopiani",
+          "sezione": "geografia",
+          "tags": ["montagna", "natura"],
+          "testi": [
+            "{C} è il colore dei fiori d'altopiano, di cui il paese è fiero e che i viaggiatori fotografano ogni primavera."
+          ]
+        },
+        {
+          "id": "lutto",
+          "etichetta": "Il lutto per una sconfitta mai dimenticata",
+          "sezione": "storia",
+          "tags": ["lutto", "lotta"],
+          "testi": [
+            "{C} è il colore del lutto nazionale, adottato per ricordare una sconfitta che il paese non ha mai dimenticato."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bianco",
+      "nome": "bianco",
+      "opzioni": [
+        {
+          "id": "pace",
+          "etichetta": "La pace e la neutralità",
+          "sezione": "geopolitica",
+          "tags": ["pace", "neutralita"],
+          "testi": [
+            "{C} sancisce la neutralità del paese, formalmente estraneo alle alleanze militari della regione.",
+            "{C} non è resa ma scelta: {nazione} ha deciso di restare fuori dalle guerre dei vicini."
+          ]
+        },
+        {
+          "id": "vette",
+          "etichetta": "Le montagne innevate e i ghiacciai",
+          "sezione": "geografia",
+          "tags": ["montagna", "ghiaccio"],
+          "testi": [
+            "{C} richiama le vette innevate che attraversano il paese e ne dividono le valli.",
+            "Neve e ghiacciai coprono la spina dorsale del paese, e {c} della bandiera ne è il riflesso."
+          ]
+        },
+        {
+          "id": "unita",
+          "etichetta": "L'unità di popoli diversi",
+          "sezione": "valori",
+          "tags": ["unita", "purezza"],
+          "testi": [
+            "{C} simboleggia l'unità di popoli diversi, riuniti sotto un'unica bandiera dopo secoli di divisioni."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nero",
+      "nome": "nero",
+      "opzioni": [
+        {
+          "id": "lutto-resistenza",
+          "etichetta": "Il lutto e la resistenza",
+          "sezione": "storia",
+          "tags": ["lutto", "lotta", "resistenza"],
+          "testi": [
+            "{C} è il colore del lutto per le vittime dell'occupazione straniera, e della resistenza che ne seguì.",
+            "Ogni famiglia ha avuto i suoi caduti: {c} della bandiera non lascia che li si dimentichi."
+          ]
+        },
+        {
+          "id": "suolo",
+          "etichetta": "Il suolo fertile e i giacimenti",
+          "sezione": "geografia",
+          "tags": ["miniere", "risorse"],
+          "testi": [
+            "{C} è la terra scura dei campi e il carbone delle miniere, entrambi alla base della ricchezza nazionale.",
+            "Sotto il paese c'è un tesoro scuro di carbone e minerali, e {c} gli rende omaggio."
+          ]
+        },
+        {
+          "id": "ordine",
+          "etichetta": "L'ordine e la severità dello Stato",
+          "sezione": "societa",
+          "tags": ["regime", "ordine"],
+          "testi": [
+            "{C} esprime la severità di uno Stato che pretende ordine e disciplina da cittadini e funzionari."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grigio",
+      "nome": "grigio",
+      "opzioni": [
+        {
+          "id": "citta",
+          "etichetta": "Le città di pietra e i complessi industriali",
+          "sezione": "societa",
+          "tags": ["industria", "lavoro"],
+          "testi": [
+            "{C} è quello delle città di pietra e dei grandi complessi industriali, dove vive la maggior parte della popolazione."
+          ]
+        },
+        {
+          "id": "prudenza",
+          "etichetta": "La prudenza e la neutralità",
+          "sezione": "geopolitica",
+          "tags": ["neutralita", "prudenza"],
+          "testi": [
+            "{C} è la prudenza elevata a dottrina: il paese si schiera di rado e, quando lo fa, lo fa tardi."
+          ]
+        },
+        {
+          "id": "acciaio",
+          "etichetta": "L'acciaio e l'orgoglio militare",
+          "sezione": "geopolitica",
+          "tags": ["esercito", "industria"],
+          "testi": [
+            "{C} richiama l'acciaio, di cui lo Stato ha fatto la propria industria e il proprio orgoglio militare."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marrone",
+      "nome": "marrone",
+      "opzioni": [
+        {
+          "id": "terra",
+          "etichetta": "La terra arata e il lavoro dei campi",
+          "sezione": "geografia",
+          "tags": ["agricoltura", "lavoro"],
+          "testi": [
+            "{C} è la terra arata, e con essa la vita contadina che resta il cuore dell'identità del paese."
+          ]
+        },
+        {
+          "id": "legno",
+          "etichetta": "Il legno delle navi e delle case",
+          "sezione": "geografia",
+          "tags": ["foresta", "artigianato"],
+          "testi": [
+            "{C} è il legno delle navi e delle case, da secoli la prima risorsa esportata."
+          ]
+        },
+        {
+          "id": "radici",
+          "etichetta": "Le radici e la tradizione",
+          "sezione": "valori",
+          "tags": ["tradizione", "radici"],
+          "testi": [
+            "{C} indica le radici: i {popolo} si dicono figli della terra e diffidano delle mode."
+          ]
+        }
+      ]
+    }
+  ]
+}
