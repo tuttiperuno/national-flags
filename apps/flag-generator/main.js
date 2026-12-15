@@ -13,6 +13,14 @@ let current = 0;
 
 const $ = id => document.getElementById(id);
 
+/** Pulsante di navigazione a due righe: azione piccola ("Avanti") + nome del passo di destinazione. Nascosto se non c'è. */
+function setNav(btn, action, target, isPrev) {
+  btn.hidden = !target;
+  if (!target) return;
+  btn.replaceChildren(el('small', {}, action), el('span', {}, isPrev ? `← ${target.title}` : `${target.title} →`));
+  btn.setAttribute('aria-label', `${action}: ${target.title}`);
+}
+
 function go(i) {
   current = Math.max(0, Math.min(STEPS.length - 1, i));
   const step = STEPS[current];
@@ -22,8 +30,8 @@ function go(i) {
   $('preview-extra').replaceChildren();  // area sotto l'anteprima, che uno step può riempire
   step.render($('step-body'), $('preview-extra'));           // ogni step si disegna da solo e modifica lo stato con update()
   refreshPreview();                      // l'anteprima può cambiare da uno step all'altro (etichette)
-  $('prev').disabled = current === 0;
-  $('next').disabled = current === STEPS.length - 1;
+  setNav($('prev'), 'Indietro', STEPS[current - 1], true);    // i pulsanti dicono dove portano
+  setNav($('next'), 'Avanti', STEPS[current + 1], false);
   [...$('stepper').children].forEach((b, k) => b.classList.toggle('active', k === current));
 }
 
