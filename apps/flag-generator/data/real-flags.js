@@ -2,43 +2,44 @@
 // Fonte dei rapporti: Wikipedia, "List of aspect ratios of national flags". Ho incluso solo casi non controversi
 // (es. niente Regno Unito o Argentina, che hanno rapporti diversi a seconda della versione della bandiera).
 // code = codice ISO 3166-1 alpha-2, usato per caricare l'immagine da https://flagcdn.com/<code>.svg
-const f = (code, name) => ({ code, name });
+// I nomi dei paesi non stanno qui: si ricavano dal codice nella lingua corrente (countryName in js/core/i18n.js).
+const f = code => ({ code });
 
 export const REAL_FLAGS = {
   '1:2': [
-    f('ca', 'Canada'), f('au', 'Australia'), f('ie', 'Irlanda'), f('ng', 'Nigeria'), f('hr', 'Croazia'),
-    f('hu', 'Ungheria'), f('jm', 'Giamaica'), f('ph', 'Filippine'), f('nz', 'Nuova Zelanda'), f('cu', 'Cuba'),
-    f('et', 'Etiopia'), f('lv', 'Lettonia'), f('si', 'Slovenia'), f('my', 'Malesia'), f('kz', 'Kazakistan'),
-    f('am', 'Armenia'), f('hn', 'Honduras'), f('bs', 'Bahamas'), f('md', 'Moldavia'), f('by', 'Bielorussia'),
-    f('mn', 'Mongolia'), f('lk', 'Sri Lanka'), f('ly', 'Libia'), f('jo', 'Giordania'), f('kw', 'Kuwait'),
-    f('ae', 'Emirati Arabi Uniti'), f('uz', 'Uzbekistan'), f('az', 'Azerbaigian'), f('me', 'Montenegro'),
-    f('mk', 'Macedonia del Nord'), f('zw', 'Zimbabwe'), f('sd', 'Sudan'),
+    f('ca'), f('au'), f('ie'), f('ng'), f('hr'),
+    f('hu'), f('jm'), f('ph'), f('nz'), f('cu'),
+    f('et'), f('lv'), f('si'), f('my'), f('kz'),
+    f('am'), f('hn'), f('bs'), f('md'), f('by'),
+    f('mn'), f('lk'), f('ly'), f('jo'), f('kw'),
+    f('ae'), f('uz'), f('az'), f('me'),
+    f('mk'), f('zw'), f('sd'),
   ],
   '2:3': [
-    f('it', 'Italia'), f('fr', 'Francia'), f('jp', 'Giappone'), f('es', 'Spagna'), f('at', 'Austria'),
-    f('nl', 'Paesi Bassi'), f('pt', 'Portogallo'), f('ro', 'Romania'), f('ru', 'Russia'), f('ua', 'Ucraina'),
-    f('gr', 'Grecia'), f('cz', 'Cechia'), f('sk', 'Slovacchia'), f('in', 'India'), f('cn', 'Cina'),
-    f('eg', 'Egitto'), f('tr', 'Turchia'), f('za', 'Sudafrica'), f('ke', 'Kenya'), f('co', 'Colombia'),
-    f('pe', 'Perù'), f('cl', 'Cile'), f('ve', 'Venezuela'), f('kr', 'Corea del Sud'), f('th', 'Thailandia'),
-    f('vn', 'Vietnam'), f('id', 'Indonesia'), f('pk', 'Pakistan'), f('ma', 'Marocco'), f('dz', 'Algeria'),
-    f('sa', 'Arabia Saudita'), f('gh', 'Ghana'), f('sg', 'Singapore'), f('tn', 'Tunisia'), f('ge', 'Georgia'),
-    f('mt', 'Malta'), f('cy', 'Cipro'), f('lb', 'Libano'), f('pa', 'Panama'), f('uy', 'Uruguay'),
-    f('ec', 'Ecuador'), f('bo', 'Bolivia'), f('mg', 'Madagascar'), f('kh', 'Cambogia'), f('mm', 'Myanmar'),
+    f('it'), f('fr'), f('jp'), f('es'), f('at'),
+    f('nl'), f('pt'), f('ro'), f('ru'), f('ua'),
+    f('gr'), f('cz'), f('sk'), f('in'), f('cn'),
+    f('eg'), f('tr'), f('za'), f('ke'), f('co'),
+    f('pe'), f('cl'), f('ve'), f('kr'), f('th'),
+    f('vn'), f('id'), f('pk'), f('ma'), f('dz'),
+    f('sa'), f('gh'), f('sg'), f('tn'), f('ge'),
+    f('mt'), f('cy'), f('lb'), f('pa'), f('uy'),
+    f('ec'), f('bo'), f('mg'), f('kh'), f('mm'),
   ],
   '3:5': [
-    f('de', 'Germania'), f('bg', 'Bulgaria'), f('lt', 'Lituania'), f('lu', 'Lussemburgo'), f('bd', 'Bangladesh'),
-    f('cr', 'Costa Rica'), f('sv', 'El Salvador'), f('ni', 'Nicaragua'), f('ht', 'Haiti'),
-    f('tt', 'Trinidad e Tobago'), f('bh', 'Bahrein'), f('bz', 'Belize'), f('gy', 'Guyana'), f('gd', 'Grenada'),
-    f('li', 'Liechtenstein'), f('kg', 'Kirghizistan'), f('bi', 'Burundi'), f('km', 'Comore'),
+    f('de'), f('bg'), f('lt'), f('lu'), f('bd'),
+    f('cr'), f('sv'), f('ni'), f('ht'),
+    f('tt'), f('bh'), f('bz'), f('gy'), f('gd'),
+    f('li'), f('kg'), f('bi'), f('km'),
   ],
   '5:8': [
-    f('se', 'Svezia'), f('pl', 'Polonia'), f('gt', 'Guatemala'), f('pw', 'Palau'),
+    f('se'), f('pl'), f('gt'), f('pw'),
   ],
   '10:19': [
-    f('us', 'Stati Uniti'), f('lr', 'Liberia'), f('mh', 'Isole Marshall'), f('fm', 'Micronesia'),
+    f('us'), f('lr'), f('mh'), f('fm'),
   ],
   '1:1': [
-    f('ch', 'Svizzera'), f('va', 'Città del Vaticano'),
+    f('ch'), f('va'),
   ],
 };
 

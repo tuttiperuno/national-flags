@@ -1,6 +1,7 @@
 import { PROPORTIONS } from './data/proportions.js';
 import { LAYOUTS } from './data/layouts.js';
 import { EMBLEMS } from './data/emblems.js';
+import { t } from '../../js/core/i18n.js';
 
 export function getSize(s) {
   const p = PROPORTIONS.find(p => p.id === s.ratio);
@@ -13,10 +14,13 @@ const isLight = hex => {
   return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 150;
 };
 
+const escapeXml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 /** Nomi delle regioni scritti in modo discreto sopra la bandiera (solo anteprima, mai nell'export). */
 function regionLabels(layout, W, H, colors) {
   const fs = W * 0.032;
-  return layout.regions.map((name, i) => {
+  return layout.regions.map((key, i) => {
+    const name = escapeXml(t(`region.${key}`));
     const [x, y] = layout.labelPos[i];
     const fill = isLight(colors[i] ?? '#FFFFFF') ? '#000' : '#fff';
     return `<text x="${x * W}" y="${y * H}" font-size="${fs}" font-family="system-ui,sans-serif" font-style="italic"`

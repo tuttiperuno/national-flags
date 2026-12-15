@@ -2,26 +2,26 @@ import { state, update } from '../state.js';
 import { PROPORTIONS } from '../data/proportions.js';
 import { randomRealFlags, flagImageURL } from '../data/real-flags.js';
 import { el } from '../../../js/core/ui.js';
+import { t, countryName } from '../../../js/core/i18n.js';
 
 /** Sotto l'anteprima: alcune bandiere nazionali reali con la proporzione scelta (a caso ad ogni scelta). */
 function renderRealFlags(container) {
   const p = PROPORTIONS.find(x => x.id === state.ratio);
   const flags = randomRealFlags(p.id, 5);
-  const reshuffle = el('button', { type: 'button', class: 'reshuffle', onclick: () => renderRealFlags(container) }, '🔀 Altri esempi');
+  const reshuffle = el('button', { type: 'button', class: 'reshuffle', onclick: () => renderRealFlags(container) }, t('step.proportions.more'));
   container.replaceChildren(
     el('div', { class: 'real-flags-head' },
-      el('strong', {}, `Bandiere reali con proporzione ${p.label}`), reshuffle),
+      el('strong', {}, t('step.proportions.realFlags', { ratio: p.label })), reshuffle),
     el('div', { class: 'real-flags' }, ...flags.map(f =>
       el('figure', { class: 'real-flag' },
         // il riquadro ha esattamente la proporzione scelta: l'immagine lo riempie per intero
         el('div', { class: 'real-flag-box', style: `aspect-ratio:${p.w}/${p.h}` },
-          el('img', { src: flagImageURL(f.code), alt: f.name, loading: 'lazy' })),
-        el('figcaption', {}, f.name)))));
+          el('img', { src: flagImageURL(f.code), alt: countryName(f.code), loading: 'lazy' })),
+        el('figcaption', {}, countryName(f.code))))));
 }
 
 export default {
-  id: 'proportions', title: 'Proporzioni',
-  hint: 'Scegli il rapporto altezza:larghezza.',
+  id: 'proportions',
   render(root, extra) {
     const box = el('div', { class: 'options' });
     const draw = () => {

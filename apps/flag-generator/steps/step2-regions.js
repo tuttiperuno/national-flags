@@ -3,12 +3,12 @@ import { LAYOUTS, LAYOUT_GROUPS } from '../data/layouts.js';
 import { PALETTE } from '../../../js/core/palette.js';
 import { getSize } from '../renderer.js';
 import { el } from '../../../js/core/ui.js';
+import { t } from '../../../js/core/i18n.js';
 
 const THUMB_W = 84, THUMB_H = 56;   // riquadro fisso delle miniature: tutte le schede hanno lo stesso ingombro
 
 export default {
-  id: 'regions', title: 'Regioni',
-  hint: 'Scegli come dividere la bandiera: i nomi delle regioni compaiono nell’anteprima e serviranno per assegnare i colori.',
+  id: 'regions',
   showRegionLabels: true,           // main.js: scrive i nomi delle regioni sull'anteprima
   render(root) {
     const draw = () => {
@@ -29,8 +29,8 @@ export default {
           },
         },
         el('span', { class: 'thumb' }),
-        el('span', { class: 'name' }, l.label),
-        el('span', { class: 'count' }, l.regions.length === 1 ? '1 regione' : `${l.regions.length} regioni`));
+        el('span', { class: 'name' }, t(`layout.${l.id}`)),
+        el('span', { class: 'count' }, t('step.regions.count', { count: l.regions.length })));
         b.querySelector('.thumb').insertAdjacentHTML('afterbegin',
           `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" style="width:${tw}px;height:${th}px">${l.draw(W, H, demo)}</svg>`);
         return b;
@@ -39,10 +39,10 @@ export default {
       const chosen = LAYOUTS.find(l => l.id === state.layout);
       root.replaceChildren(
         ...LAYOUT_GROUPS.map(g => el('section', { class: 'option-group' },
-          el('h3', {}, g.title),
+          el('h3', {}, t(`layoutGroup.${g.id}`)),
           el('div', { class: 'options' }, ...LAYOUTS.filter(l => l.group === g.id).map(card)))),
         el('p', { class: 'region-summary' },
-          el('strong', {}, 'Regioni da colorare: '), chosen.regions.join(' · ')));
+          el('strong', {}, t('step.regions.toColour')), chosen.regions.map(r => t(`region.${r}`)).join(' · ')));
     };
     draw();
   },
