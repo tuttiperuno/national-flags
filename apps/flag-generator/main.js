@@ -1,5 +1,5 @@
 import { state, subscribe } from './state.js';
-import { flagSVG } from './renderer.js';
+import { flagSVG, getSize } from './renderer.js';
 import { el } from '../../js/core/ui.js';
 import step1 from './steps/step1-proportions.js';
 import step2 from './steps/step2-regions.js';
@@ -19,7 +19,8 @@ function go(i) {
   $('step-title').textContent = `${current + 1}. ${step.title}`;
   $('step-hint').textContent = step.hint;
   $('step-body').replaceChildren();
-  step.render($('step-body'));           // ogni step si disegna da solo e modifica lo stato con update()
+  $('preview-extra').replaceChildren();  // area sotto l'anteprima, che uno step può riempire
+  step.render($('step-body'), $('preview-extra'));           // ogni step si disegna da solo e modifica lo stato con update()
   $('prev').disabled = current === 0;
   $('next').disabled = current === STEPS.length - 1;
   [...$('stepper').children].forEach((b, k) => b.classList.toggle('active', k === current));
@@ -30,5 +31,9 @@ $('stepper').append(...STEPS.map((s, i) =>
 $('prev').onclick = () => go(current - 1);
 $('next').onclick = () => go(current + 1);
 
-subscribe(() => { $('preview').innerHTML = flagSVG(state); });
+subscribe(() => {
+  const { W, H } = getSize(state);
+  $('preview').style.setProperty('--flag-ratio', W / H);   // serve al CSS per far riempire l'anteprima
+  $('preview').innerHTML = flagSVG(state);
+});
 go(0);

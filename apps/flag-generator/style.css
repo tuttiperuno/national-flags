@@ -2,11 +2,25 @@
 .stepper{display:flex;gap:.4rem;flex-wrap:wrap;padding:1rem 1.5rem;max-width:1100px;margin:auto}
 .stepper button{border-radius:999px;font-size:.85rem}
 .stepper button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start;padding-top:0}
+.layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1.5rem;align-items:start;padding-top:0}
 @media (max-width:800px){.layout{grid-template-columns:1fr}}
 .panel,.preview{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.2rem}
-.preview{position:sticky;top:1rem;display:grid;place-items:center;min-height:240px}
-#preview svg{width:100%;height:auto;display:block;border:1px solid var(--border)}
+.preview{position:sticky;top:1rem;display:flex;flex-direction:column;gap:.8rem;height:calc(100vh - 12rem);min-height:380px}   /* 12rem ≈ intestazione + barra degli step + margine */
+/* l'anteprima occupa tutto lo spazio disponibile; la bandiera è il rettangolo più grande che ci sta con la sua proporzione */
+#preview{flex:1 1 0;min-height:0;container-type:size;display:grid;place-items:center}
+#preview svg{display:block;box-sizing:border-box;width:min(100cqw, calc(100cqh * var(--flag-ratio, 1.5)));height:auto;border:1px solid var(--border)}
+#preview-extra:empty{display:none}
+.real-flags-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem;font-size:.9rem}
+.reshuffle{font-size:.8rem;padding:.2rem .6rem}
+.real-flags{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.real-flag{margin:0;width:calc((100% - 2.4rem) / 5);min-width:64px;text-align:center}
+.real-flag-box{width:100%;border:1px solid var(--border);overflow:hidden;background:#f2f2f2}
+.real-flag-box img{display:block;width:100%;height:100%;object-fit:fill}
+.real-flag figcaption{font-size:.72rem;color:var(--muted);margin-top:.2rem;line-height:1.15}
+@media (max-width:800px){
+  .preview{position:static;height:auto;min-height:0}
+  #preview{flex:none;height:min(60vh,100vw)}
+}
 .hint{color:var(--muted);margin-top:0}
 .nav-buttons{display:flex;justify-content:space-between;margin-top:1.5rem}
 .options{display:flex;flex-wrap:wrap;gap:.6rem}
