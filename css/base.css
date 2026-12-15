@@ -9,6 +9,7 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text)}
 .site-header{padding:1.5rem;border-bottom:1px solid var(--border);background:var(--surface)}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .site-header h1{margin:0;font-size:1.5rem}
 .site-header p{margin:.25rem 0 0;color:var(--muted)}
 main{padding:1.5rem;max-width:1100px;margin:auto}
@@ -24,3 +25,10 @@ button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var
 button:hover{border-color:var(--accent)}
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
 button:disabled{opacity:.4;cursor:default}
+/* selettore di lingua (IT · EN · FR) nell'intestazione */
+.lang-switch{display:inline-flex}
+.lang-switch button{border-radius:0;font-size:.8rem;padding:.3rem .6rem}
+.lang-switch button:first-child{border-radius:8px 0 0 8px}
+.lang-switch button:last-child{border-radius:0 8px 8px 0}
+.lang-switch button + button{margin-left:-1px}
+.lang-switch button.selected{background:var(--accent);border-color:var(--accent);color:#fff;position:relative}

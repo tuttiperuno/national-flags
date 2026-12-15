@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flag Generator</title>
+  <title data-i18n="app.flag-generator.title">Flag Generator</title>
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header">
-    <a href="../../index.html">← Bandiere</a>
-    <h1>Flag Generator</h1>
+    <div>
+      <a href="../../index.html" data-i18n="nav.hub">← Bandiere</a>
+      <h1 data-i18n="app.flag-generator.title">Flag Generator</h1>
+    </div>
+    <div id="lang-switch"></div>
   </header>
   <nav id="stepper" class="stepper"></nav>
   <main class="layout">
@@ -18,7 +21,7 @@
       <h2 id="step-title"></h2>
       <p id="step-hint" class="hint"></p>
       <div id="step-body"></div>
-      <nav class="nav-buttons" aria-label="Navigazione tra i passi">
+      <nav class="nav-buttons" aria-label="Navigazione tra i passi" data-i18n-attr="aria-label:nav.steps">
         <button id="prev" type="button" class="nav-btn nav-prev"></button>
         <button id="next" type="button" class="nav-btn nav-next primary"></button>
       </nav>

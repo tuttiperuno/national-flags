@@ -3,11 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bandiere – suite di app</title>
+  <title data-i18n="site.title">Bandiere – suite di app</title>
   <link rel="stylesheet" href="css/base.css">
 </head>
 <body>
-  <header class="site-header"><h1>🏳️ Bandiere</h1><p>Una suite di app sulle bandiere</p></header>
+  <header class="site-header">
+    <div><h1>🏳️ <span data-i18n="site.name">Bandiere</span></h1><p data-i18n="site.tagline">Una suite di app sulle bandiere</p></div>
+    <div id="lang-switch"></div>
+  </header>
   <main><div id="app-grid" class="grid"></div></main>
   <script type="module" src="js/hub.js"></script>
 </body>

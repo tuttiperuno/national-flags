@@ -1,6 +1,7 @@
 import { state, update } from '../state.js';
 import { LAYOUTS } from '../data/layouts.js';
 import { colorPicker, el } from '../../../js/core/ui.js';
+import { t } from '../../../js/core/i18n.js';
 
 // Modalità scelta dall'utente (resta valida finché la pagina è aperta): 'swatches' = solo cerchi, 'hex' = cerchi + campo HEX
 let mode = 'swatches';
@@ -30,7 +31,7 @@ function colorControl(i, name) {
     chip = el('span', { class: 'hex-chip', style: `background:${state.colors[i]}` });
     input = el('input', {
       type: 'text', class: 'hex-input', value: state.colors[i], maxlength: 7, size: 8,
-      spellcheck: 'false', autocomplete: 'off', placeholder: '#RRGGBB', 'aria-label': `Codice HEX: ${name}`,
+      spellcheck: 'false', autocomplete: 'off', placeholder: '#RRGGBB', 'aria-label': t('step.region-colors.hexLabel', { name }),
     });
     input.addEventListener('input', () => {
       const hex = normalizeHex(input.value);
@@ -48,9 +49,8 @@ function colorControl(i, name) {
 }
 
 export default {
-  id: 'region-colors', title: 'Colori delle regioni',
+  id: 'region-colors',
   showRegionLabels: true,           // main.js: scrive i nomi delle regioni sull'anteprima
-  hint: 'Assegna un colore a ciascuna regione: dalla palette ufficiale o, per più precisione, con un codice HEX.',
   render(root) {
     const draw = () => {
       const layout = LAYOUTS.find(l => l.id === state.layout);
@@ -59,10 +59,12 @@ export default {
         onclick: () => { mode = id; draw(); },
       }, text);
       root.replaceChildren(
-        el('div', { class: 'segmented', role: 'group', 'aria-label': 'Modalità di scelta del colore' },
-          modeButton('swatches', 'Cerchi colorati'), modeButton('hex', 'Cerchi + codice HEX')),
-        ...layout.regions.map((name, i) =>
-          el('div', { class: 'row color-row' }, el('strong', {}, name), colorControl(i, name))));
+        el('div', { class: 'segmented', role: 'group', 'aria-label': t('step.region-colors.modeLabel') },
+          modeButton('swatches', t('step.region-colors.swatches')), modeButton('hex', t('step.region-colors.swatchesHex'))),
+        ...layout.regions.map((key, i) => {
+          const name = t(`region.${key}`);
+          return el('div', { class: 'row color-row' }, el('strong', {}, name), colorControl(i, name));
+        }));
     };
     draw();
   },
