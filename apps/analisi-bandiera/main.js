@@ -1,12 +1,13 @@
 // Orchestrazione: schede a sinistra, pannello al centro, anteprima testuale a destra.
-import { el } from '../../js/core/ui.js';
-import { t, setLang, getLang, languages, applyStatic } from './i18n.js';
-import './lang/it.js';
-import './lang/en.js';
-import { state, save, resetState, setHandlers, changed } from './state.js';
+import { el, langSwitcher } from '../../js/core/ui.js';
+import { t, registerMessages, initI18n, onLangChange } from '../../js/core/i18n.js';
+import messages from './messages.js';
+import { state, resetState, setHandlers, changed } from './state.js';
 import proporzioni from './steps/proporzioni.js';
 import regioni from './steps/regioni.js';
 import colori from './steps/colori.js';
+
+registerMessages(messages);   // i testi dell'app (messages.js) vanno registrati prima di disegnare
 
 // L'ordine di questo elenco e' l'ordine delle schede. Per aggiungerne una: nuovo file in steps/ + una riga qui.
 const STEPS = [proporzioni, regioni, colori];
@@ -60,16 +61,13 @@ function plainText() {
   return out.join('\n').trim();
 }
 
-function refreshAll() { applyStatic(); buildTabs(); renderPanel(); renderPreview(); }
+function refreshAll() { buildTabs(); renderPanel(); renderPreview(); }
 
 function init() {
-  setLang(state.lang);
+  initI18n();                                   // lingua scelta (condivisa con le altre app) e testi dell'HTML
   setHandlers(() => { buildTabs(); renderPreview(); }, renderPanel);
-
-  const sel = $('lang');
-  sel.replaceChildren(...languages().map(l => el('option', { value: l.code }, l.name)));
-  sel.value = getLang();
-  sel.addEventListener('change', () => { state.lang = sel.value; setLang(sel.value); save(); refreshAll(); });
+  $('lang-switch').append(langSwitcher());
+  onLangChange(refreshAll);                     // cambio lingua: ridisegna schede, pannello e anteprima
 
   const name = $('flag-name');
   name.value = state.name;
@@ -84,7 +82,7 @@ function init() {
 
   $('reset').addEventListener('click', () => {
     if (!window.confirm(t('app.resetConfirm'))) return;
-    resetState(getLang());
+    resetState();
     name.value = '';
     activeId = STEPS[0].id;
     refreshAll();

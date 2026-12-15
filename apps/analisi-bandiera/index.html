@@ -3,24 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Analisi di una bandiera</title>
+  <title data-i18n="app.flag-analysis.title">Analisi di una bandiera</title>
   <link rel="stylesheet" href="../../css/base.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="site-header topbar">
     <div class="titles">
-      <h1 data-i18n="app.title"></h1>
-      <p><a href="../../index.html" data-i18n="app.back"></a></p>
+      <h1 data-i18n="app.flag-analysis.title"></h1>
+      <p><a href="../../index.html" data-i18n="nav.hub"></a></p>
     </div>
     <label class="field">
       <span data-i18n="header.flagName"></span>
-      <input id="flag-name" type="text" maxlength="60" data-i18n-placeholder="header.flagNamePh">
+      <input id="flag-name" type="text" maxlength="60" data-i18n-attr="placeholder:header.flagNamePh">
     </label>
-    <label class="field">
-      <span data-i18n="header.language"></span>
-      <select id="lang"></select>
-    </label>
+    <div id="lang-switch"></div>
   </header>
 
   <div class="layout">

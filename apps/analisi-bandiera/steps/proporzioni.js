@@ -1,5 +1,5 @@
 import { el } from '../../../js/core/ui.js';
-import { t, num } from '../i18n.js';
+import { t, num } from '../../../js/core/i18n.js';
 import { state, changed } from '../state.js';
 
 const PRESETS = ['1:1', '2:3', '3:5', '1:2', '5:8'];

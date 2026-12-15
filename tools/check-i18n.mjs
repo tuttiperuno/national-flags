@@ -10,7 +10,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(fileURLToPath(import.meta.url), '..', '..');
 const LANGS = ['it', 'en', 'fr'];
-const SCOPES = ['js/core/messages.js', 'apps/flag-generator/messages.js'];
+const SCOPES = ['js/core/messages.js', 'apps/flag-generator/messages.js', 'apps/analisi-bandiera/messages.js'];
+// Cartelle con vecchie versioni non più usate dalle app: non si controllano.
+const IGNORE = ['apps/analisi-bandiera/js', 'apps/analisi-bandiera/css'];
 
 const problems = [];
 const problem = msg => problems.push(msg);
@@ -39,6 +41,7 @@ const files = [];
   for (const name of readdirSync(dir)) {
     if (['node_modules', '.git', 'tools'].includes(name)) continue;
     const p = join(dir, name);
+    if (IGNORE.includes(relative(root, p))) continue;
     if (statSync(p).isDirectory()) walk(p);
     else if (/\.(js|html)$/.test(name) && !/messages\.js$/.test(name)) files.push(p);
   }
@@ -52,6 +55,7 @@ for (const f of files) {
     ...[...src.matchAll(/data-i18n-attr="([^"]*)"/g)].flatMap(m => m[1].split(';').map(p => p.split(':')[1]?.trim()).filter(Boolean)),
   ];
   for (const key of used) {
+    if (key.endsWith('.')) continue;   // prefisso di una chiave composta nel codice (es. 'reg.p.' + base): si controlla più sotto
     // chiavi con plurali: basta che esista almeno la forma _other
     if (!known(key) && !known(`${key}_other`)) problem(`${relative(root, f)}: chiave inesistente "${key}"`);
   }
@@ -76,6 +80,20 @@ const { APPS } = await import(join(root, 'js/core/registry.js'));
 for (const a of APPS) { need(`app.${a.id}.title`, 'js/core/registry.js'); need(`app.${a.id}.description`, 'js/core/registry.js'); }
 for (const id of ['proportions', 'regions', 'region-colors', 'emblems', 'emblem-colors', 'export']) {
   need(`step.${id}.title`, 'steps'); need(`step.${id}.hint`, 'steps');
+}
+
+// analisi-bandiera: schede e chiavi composte (reg.p.<base>, reg.overlay.<elemento>…)
+for (const f of ['proporzioni', 'regioni', 'colori']) {
+  const step = (await import(join(root, `apps/analisi-bandiera/steps/${f}.js`)));
+  need(step.default.labelKey, `analisi-bandiera/steps/${f}.js`);
+  if (f === 'regioni') {
+    for (const b of step.BASES) { need(`reg.base.${b}`, 'steps/regioni.js'); need(`reg.p.${b}`, 'steps/regioni.js'); }
+    for (const o of step.OVERLAYS) {
+      need(`reg.overlay.${o}`, 'steps/regioni.js');
+      if (o !== 'none') { need(`reg.p.${o}`, 'steps/regioni.js'); need(`region.ov.${o}`, 'steps/regioni.js'); }
+    }
+    need('region.h', 'state.js'); need('region.v', 'state.js'); need('region.field', 'state.js');
+  }
 }
 
 if (problems.length) {

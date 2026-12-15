@@ -69,6 +69,14 @@ export function t(key, params = {}) {
   return msg.replace(/\{(\w+)\}/g, (whole, name) => (name in params ? params[name] : whole));
 }
 
+/** Numero scritto secondo la lingua corrente (2,5 in italiano e francese, 2.5 in inglese). */
+export const num = n => new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(n);
+/** Elenco a parole: "rosso, bianco e verde" / "red, white and green" / "rouge, blanc et vert". */
+export function list(items) {
+  try { return new Intl.ListFormat(lang, { style: 'long', type: 'conjunction' }).format(items); }
+  catch { return items.join(', '); }
+}
+
 const regionNames = {};
 /** Nome di un paese nella lingua corrente, dal codice ISO (it, fr, gb…). Eccezioni: chiave country.<codice>. */
 export function countryName(code) {

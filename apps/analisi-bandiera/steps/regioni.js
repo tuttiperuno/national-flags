@@ -1,9 +1,9 @@
 import { el } from '../../../js/core/ui.js';
-import { t } from '../i18n.js';
+import { t } from '../../../js/core/i18n.js';
 import { state, getRegions, changed, rerender } from '../state.js';
 
-const BASES = ['solid', 'horizontal', 'vertical'];
-const OVERLAYS = ['none', 'triangle', 'canton', 'cross', 'nordicCross', 'saltire'];
+export const BASES = ['solid', 'horizontal', 'vertical'];
+export const OVERLAYS = ['none', 'triangle', 'canton', 'cross', 'nordicCross', 'saltire'];
 
 export default {
   id: 'reg',

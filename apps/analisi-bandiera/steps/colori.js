@@ -1,5 +1,5 @@
 import { el } from '../../../js/core/ui.js';
-import { t, list } from '../i18n.js';
+import { t, list } from '../../../js/core/i18n.js';
 import { state, getRegions, regionLabel, changed } from '../state.js';
 import { FAMILIES, colorName, colorId, originName } from '../data/colori.js';
 
@@ -52,10 +52,10 @@ export default {
           el('p', { class: 'note' }, t('col.shade')),
           el('div', { class: 'swatches' },
             option(sname + '-none', !cur.hex,
-              () => { state.col.assign[g.key] = { key: fam.key, name: fam.name }; changed(); },
+              () => { state.col.assign[g.key] = { key: fam.key }; changed(); },
               el('span', { class: 'chipcolor empty' }), t('col.noShade')),
             ...fam.shades.map((s, i) => option(sname + '-' + i, cur.hex === s.hex && cur.origin === s.origin,
-              () => { state.col.assign[g.key] = { key: fam.key, name: fam.name, hex: s.hex, origin: s.origin }; changed(); },
+              () => { state.col.assign[g.key] = { key: fam.key, hex: s.hex, origin: s.origin }; changed(); },
               el('span', { class: 'chipcolor', style: 'background:' + s.hex }), originName(s.origin)))));
       };
 
@@ -65,9 +65,9 @@ export default {
           const id = name + '-' + f.key;
           return el('label', { class: 'swatch', for: id },
             el('input', { type: 'radio', name, id, checked: !!cur && cur.key === f.key,
-              onchange() { state.col.assign[g.key] = { key: f.key, name: f.name }; drawShades(); changed(); } }),
+              onchange() { state.col.assign[g.key] = { key: f.key }; drawShades(); changed(); } }),
             el('span', { class: 'chipcolor', style: 'background:' + f.shades[0].hex }),
-            el('span', { class: 'swname' }, colorName({ key: f.key, name: f.name })));
+            el('span', { class: 'swname' }, colorName({ key: f.key })));
         }));
 
       // Colore personalizzato
