@@ -42,3 +42,18 @@
 .layout-option .name{font-size:.82rem;text-align:center;line-height:1.15}
 .layout-option .count{font-size:.7rem;color:var(--muted)}
 .region-summary{margin:.2rem 0 0;padding-top:.8rem;border-top:1px solid var(--border);font-size:.88rem;color:var(--muted)}
+/* step Colori delle regioni: scelta modalità e campo HEX */
+.segmented{display:inline-flex;margin-bottom:.6rem}
+.segmented button{border-radius:0;font-size:.85rem}
+.segmented button:first-child{border-radius:8px 0 0 8px}
+.segmented button:last-child{border-radius:0 8px 8px 0;margin-left:-1px}
+.segmented button.selected{background:var(--accent);border-color:var(--accent);color:#fff;position:relative}
+.color-control{display:flex;flex-direction:column;gap:.5rem;flex:1;min-width:0}
+.hex-field{display:inline-flex;align-items:center;gap:.5rem;width:max-content}
+.hex-chip{width:26px;height:26px;border-radius:50%;border:1px solid var(--border);flex:none}
+.hex-input{font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase;width:11ch;padding:.3rem .6rem;
+  border:1px solid var(--border);border-radius:8px;background:var(--surface);color:inherit}
+.hex-input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.hex-input.invalid{border-color:#c62828;outline-color:#c62828}
+.color-row{flex-direction:column;align-items:flex-start;gap:.35rem;margin:.9rem 0}
+.color-row > strong{min-width:0}
