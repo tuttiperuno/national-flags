@@ -11,8 +11,6 @@ import { fileURLToPath } from 'node:url';
 const root = join(fileURLToPath(import.meta.url), '..', '..');
 const LANGS = ['it', 'en', 'fr'];
 const SCOPES = ['js/core/messages.js', 'apps/flag-generator/messages.js', 'apps/analisi-bandiera/messages.js'];
-// Cartelle con vecchie versioni non più usate dalle app: non si controllano.
-const IGNORE = ['apps/analisi-bandiera/js', 'apps/analisi-bandiera/css'];
 
 const problems = [];
 const problem = msg => problems.push(msg);
@@ -41,7 +39,6 @@ const files = [];
   for (const name of readdirSync(dir)) {
     if (['node_modules', '.git', 'tools'].includes(name)) continue;
     const p = join(dir, name);
-    if (IGNORE.includes(relative(root, p))) continue;
     if (statSync(p).isDirectory()) walk(p);
     else if (/\.(js|html)$/.test(name) && !/messages\.js$/.test(name)) files.push(p);
   }

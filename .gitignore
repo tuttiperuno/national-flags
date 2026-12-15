@@ -1,0 +1,14 @@
+# File di sistema del Mac
+.DS_Store
+._*
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Editor e strumenti
+.vscode/*
+!.vscode/settings.json
+.idea/
+node_modules/
+*.log
