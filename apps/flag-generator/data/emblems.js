@@ -8,11 +8,22 @@ export const EMBLEMS = [
   { id: 'disc', label: 'Disco', parts: ['Disco'],
     draw: c => `<circle r="40" fill="${c[0]}"/>` },
 
+  // Mezzaluna aperta verso destra: cerchio esterno (r=45) meno un cerchio interno (r=37) spostato di 16 a destra.
+  // I due archi si incontrano in (28.5, ±34.82); il gruppo è traslato di 8 per centrare la figura nel box.
   { id: 'crescent', label: 'Mezzaluna', parts: ['Mezzaluna'],
-    draw: c => `<path fill="${c[0]}" d="M10 -45A45 45 0 1 0 10 45A36 36 0 1 1 10 -45Z"/>` },
+    draw: c => `<path fill="${c[0]}" transform="translate(8 0)" d="M28.5 -34.82A45 45 0 1 0 28.5 34.82A37 37 0 1 1 28.5 -34.82Z"/>` },
 
   { id: 'cross', label: 'Croce', parts: ['Croce'],
     draw: c => `<path fill="${c[0]}" d="M-12 -45h24v33h33v24h-33v33h-24v-33h-33v-24h33z"/>` },
+
+  // Croce diagonale (di Sant'Andrea): due barre inclinate di ±45°
+  { id: 'saltire', label: 'Croce diagonale', parts: ['Croce'],
+    draw: c => `<g fill="${c[0]}"><rect x="-12" y="-55" width="24" height="110" transform="rotate(45)"/>
+      <rect x="-12" y="-55" width="24" height="110" transform="rotate(-45)"/></g>` },
+
+  // Croce latina: braccio verticale più lungo, quello orizzontale più in alto
+  { id: 'latin', label: 'Croce latina', parts: ['Croce'],
+    draw: c => `<path fill="${c[0]}" d="M-12 -48h24v22h26v24h-26v50h-24v-50h-26v-24h26z"/>` },
 
   // PLACEHOLDER: sostituire i path con il vero disegno del drago.
   { id: 'dragon', label: 'Drago (placeholder)', parts: ['Corpo', 'Dettagli'],

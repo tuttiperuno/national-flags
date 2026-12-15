@@ -31,7 +31,7 @@ export function flagSVG(s, { labels = false } = {}) {
   const layout = LAYOUTS.find(l => l.id === s.layout);
   const emblems = s.emblems.map(e => {
     const def = EMBLEMS.find(x => x.id === e.type);
-    return `<g transform="translate(${e.x * W} ${e.y * H}) scale(${e.size * H / 100})">${def.draw(e.colors)}</g>`;
+    return `<g transform="translate(${e.x * W} ${e.y * H}) rotate(${e.rotation || 0}) scale(${e.size * H / 100})">${def.draw(e.colors)}</g>`;
   }).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`
     + layout.draw(W, H, s.colors) + emblems + (labels ? regionLabels(layout, W, H, s.colors) : '') + '</svg>';
