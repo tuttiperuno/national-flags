@@ -1,6 +1,9 @@
 // Il wizard: carica i dati, gestisce i quattro passi e la navigazione.
 
 import { el } from './lib/dom.js';
+import { langSwitcher } from '../../js/core/ui.js';
+import { t, registerMessages, initI18n, onLangChange } from '../../js/core/i18n.js';
+import messages from './messages.js';
 import { nuovoStato } from './state.js';
 import { nuovoSeed } from './lib/rng.js';
 import bandiera from './steps/bandiera.js';
@@ -11,7 +14,22 @@ import ritratto from './steps/ritratto.js';
 const PASSI = [bandiera, analisi, tono, ritratto];
 const FILE_DATI = ['colori', 'struttura', 'frammenti', 'contraddizioni', 'nomi', 'toni'];
 
+registerMessages(messages);
+initI18n();
+
 const radice = document.getElementById('app');
+const selettore = langSwitcher(); // uno solo, riusato a ogni disegno (si aggiorna da solo)
+let vista = () => {}; // come ridisegnare la schermata corrente quando cambia la lingua
+onLangChange(() => vista());
+
+const testata = () =>
+  el(
+    'header',
+    { class: 'testata' },
+    selettore,
+    el('h1', {}, t('app.nation-portrait.title')),
+    el('p', {}, t('app.nation-portrait.description'))
+  );
 
 async function caricaDati() {
   const dati = {};
@@ -25,17 +43,18 @@ async function caricaDati() {
   return dati;
 }
 
-function mostraErrore(messaggio) {
+// messaggio: testo già pronto, oppure la chiave di un testo da tradurre
+function mostraErrore(messaggio, tradotto = false) {
+  vista = () => mostraErrore(messaggio, tradotto);
   radice.replaceChildren(
-    el('div', { class: 'errore' }, el('h2', {}, 'Non riesco ad avviare l\'app'), el('p', {}, messaggio))
+    testata(),
+    el('div', { class: 'errore' }, el('h2', {}, t('ui.errore.titolo')), el('p', {}, tradotto ? t(messaggio) : messaggio))
   );
 }
 
 async function avvia() {
   if (location.protocol === 'file:') {
-    mostraErrore(
-      'Aprendo il file direttamente il browser blocca il caricamento dei dati. Avvia l\'app da un piccolo server locale, per esempio con l\'estensione "Live Server" di VS Code.'
-    );
+    mostraErrore('ui.errore.file', true);
     return;
   }
 
@@ -69,6 +88,7 @@ async function avvia() {
   }
 
   function disegna(inCima = false) {
+    vista = () => disegna();
     const scroll = window.scrollY;
     const passo = PASSI[corrente];
     const contenuto = el('main', { class: 'passo', id: 'passo' });
@@ -82,8 +102,8 @@ async function avvia() {
           'li',
           { class: i === corrente ? 'attivo' : i < corrente ? 'fatto' : '' },
           i < corrente
-            ? el('button', { type: 'button', class: 'link', onclick: () => ctx.vai(i) }, `${i + 1}. ${p.titolo}`)
-            : el('span', {}, `${i + 1}. ${p.titolo}`)
+            ? el('button', { type: 'button', class: 'link', onclick: () => ctx.vai(i) }, `${i + 1}. ${t('ui.passo.' + p.id)}`)
+            : el('span', {}, `${i + 1}. ${t('ui.passo.' + p.id)}`)
         )
       )
     );
@@ -94,14 +114,14 @@ async function avvia() {
       'nav',
       { class: 'nav' },
       corrente > 0 && !ultimo
-        ? el('button', { type: 'button', class: 'secondario', onclick: () => ctx.vai(corrente - 1) }, '← Indietro')
+        ? el('button', { type: 'button', class: 'secondario', onclick: () => ctx.vai(corrente - 1) }, `← ${t('nav.back')}`)
         : el('span'),
       ultimo
         ? el(
             'span',
             { class: 'nav-fine' },
-            el('button', { type: 'button', class: 'secondario', onclick: () => ctx.vai(corrente - 1) }, '← Modifica le scelte'),
-            el('button', { type: 'button', class: 'secondario', onclick: ricomincia }, 'Ricomincia da capo')
+            el('button', { type: 'button', class: 'secondario', onclick: () => ctx.vai(corrente - 1) }, t('ui.modifica')),
+            el('button', { type: 'button', class: 'secondario', onclick: ricomincia }, t('ui.ricomincia'))
           )
         : el(
             'button',
@@ -114,20 +134,15 @@ async function avvia() {
                 ctx.vai(corrente + 1);
               }
             },
-            corrente === PASSI.length - 2 ? 'Genera il ritratto →' : 'Avanti →'
+            corrente === PASSI.length - 2 ? t('ui.genera') : `${t('nav.next')} →`
           )
     );
     const suggerimento =
-      !ultimo && !pronto ? el('p', { class: 'piccolo suggerimento' }, 'Completa le scelte di questa pagina per proseguire.') : null;
+      !ultimo && !pronto ? el('p', { class: 'piccolo suggerimento' }, t('ui.suggerimento')) : null;
 
     radice.replaceChildren(
       ...[
-        el(
-          'header',
-          { class: 'testata' },
-          el('h1', {}, 'Ritratto della Nazione'),
-          el('p', {}, 'Dalla bandiera alla storia di un paese che non esiste.')
-        ),
+        testata(),
         progresso,
         contenuto,
         suggerimento,

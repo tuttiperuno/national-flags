@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(fileURLToPath(import.meta.url), '..', '..');
 const LANGS = ['it', 'en', 'fr'];
-const SCOPES = ['js/core/messages.js', 'apps/flag-generator/messages.js', 'apps/analisi-bandiera/messages.js'];
+const SCOPES = ['js/core/messages.js', 'apps/flag-generator/messages.js', 'apps/analisi-bandiera/messages.js', 'apps/ritratto-nazione/messages.js'];
 
 const problems = [];
 const problem = msg => problems.push(msg);
@@ -23,6 +23,8 @@ const placeholders = s => [...s.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort().jo
 for (const [scope, d] of Object.entries(dicts)) {
   const keys = new Set(LANGS.flatMap(l => Object.keys(d[l] ?? {})));
   for (const key of keys) for (const l of LANGS) {
+    if (key.startsWith('q.')) continue;   // etichette dei JSON del Ritratto: si controllano più sotto
+
     const v = d[l]?.[key];
     if (v === undefined) problem(`${scope}: manca "${key}" in ${l}`);
     else if (!v.trim()) problem(`${scope}: "${key}" è vuoto in ${l}`);
@@ -30,7 +32,7 @@ for (const [scope, d] of Object.entries(dicts)) {
       problem(`${scope}: "${key}" ha segnaposto diversi in ${l} rispetto all'italiano`);
   }
 }
-const all = Object.assign({}, ...Object.values(dicts).map(d => d.it));
+const all = Object.assign({}, ...Object.values(dicts).map(d => ({ ...d.en, ...d.it })));
 const known = key => key in all;
 
 // 3a: chiavi scritte per esteso nel codice
@@ -93,10 +95,27 @@ for (const f of ['proporzioni', 'regioni', 'colori']) {
   }
 }
 
+// ritratto-nazione: ogni etichetta dei JSON ha la traduzione in en e fr, e non ci sono chiavi q.* che non servono
+{
+  const { chiaviAttese } = await import(join(root, 'apps/ritratto-nazione/lib/chiavi.js'));
+  const dati = {};
+  for (const n of ['colori', 'struttura', 'frammenti', 'contraddizioni', 'nomi', 'toni'])
+    dati[n] = JSON.parse(readFileSync(join(root, `apps/ritratto-nazione/data/${n}.json`), 'utf8'));
+  const attese = chiaviAttese(dati);
+  const scope = 'apps/ritratto-nazione/messages.js';
+  for (const l of ['en', 'fr']) {
+    const presenti = Object.keys(dicts[scope][l]).filter(k => k.startsWith('q.'));
+    for (const k of Object.keys(attese)) if (!presenti.includes(k)) problem(`${scope}: manca "${k}" in ${l} (italiano: "${attese[k]}")`);
+    for (const k of presenti) if (!(k in attese)) problem(`${scope}: "${k}" in ${l} non corrisponde a nessuna etichetta dei JSON`);
+  }
+  if (Object.keys(dicts[scope].it).some(k => k.startsWith('q.'))) problem(`${scope}: in italiano le chiavi q.* non vanno scritte (vale il testo del JSON)`);
+  for (const id of ['bandiera', 'analisi', 'tono', 'ritratto']) need(`ui.passo.${id}`, 'ritratto-nazione/main.js');
+}
+
 if (problems.length) {
   console.error(problems.map(p => '✗ ' + p).join('\n'));
   console.error(`\n${problems.length} problema/i.`);
   process.exit(1);
 }
-const n = Object.values(dicts).reduce((s, d) => s + Object.keys(d.it).length, 0);
+const n = Object.values(dicts).reduce((s, d) => s + Object.keys(d.fr).length, 0);
 console.log(`✓ Traduzioni coerenti: ${n} chiavi in ${LANGS.join(', ')}.`);

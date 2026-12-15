@@ -77,6 +77,9 @@ export function list(items) {
   catch { return items.join(', '); }
 }
 
+/** Come t(), ma se la chiave non esiste restituisce `fallback`: per testi che vengono da dati esterni (es. i JSON dei contenuti). */
+export const tOr = (key, fallback) => (lookup(key) !== undefined ? t(key) : fallback);
+
 const regionNames = {};
 /** Nome di un paese nella lingua corrente, dal codice ISO (it, fr, gb…). Eccezioni: chiave country.<codice>. */
 export function countryName(code) {

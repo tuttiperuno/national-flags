@@ -1,13 +1,14 @@
 // Fase 1 - La bandiera: caricamento dell'immagine e scelta dei colori.
 
 import { el } from '../lib/dom.js';
+import { t } from '../../../js/core/i18n.js';
+import { nomeColoreUI } from '../lib/lingua.js';
 import { estraiColori, bandieraEsempio, nomeColore, daEsadecimale } from '../lib/colors.js';
 
 const MAX_COLORI = 4;
 
 export default {
   id: 'bandiera',
-  titolo: 'La bandiera',
 
   valido: (stato) => stato.colori.filter((c) => c.attivo).length >= 1,
 
@@ -25,14 +26,14 @@ export default {
         aggiorna();
       };
       img.onerror = () => {
-        zonaMessaggio.textContent = "Non riesco a leggere questa immagine. Prova con un PNG o un JPG.";
+        zonaMessaggio.textContent = t('ui.bandiera.erroreLettura');
       };
       img.src = url;
     }
 
     function caricaFile(file) {
       if (!file || !file.type.startsWith('image/')) {
-        zonaMessaggio.textContent = 'Il file scelto non è un\'immagine.';
+        zonaMessaggio.textContent = t('ui.bandiera.nonImmagine');
         return;
       }
       const lettore = new FileReader();
@@ -67,31 +68,27 @@ export default {
       el(
         'p',
         {},
-        el('strong', {}, 'Trascina qui un\'immagine'),
-        ' oppure ',
-        el('button', { type: 'button', class: 'link', onclick: () => input.click() }, 'scegli un file')
+        el('strong', {}, t('ui.bandiera.trascina')),
+        t('ui.bandiera.oppure'),
+        el('button', { type: 'button', class: 'link', onclick: () => input.click() }, t('ui.bandiera.scegli'))
       ),
-      el('p', { class: 'piccolo' }, 'Disegnata a mano, fatta al computer o generata da un\'AI: PNG, JPG, SVG o WebP.'),
+      el('p', { class: 'piccolo' }, t('ui.bandiera.formati')),
       el(
         'p',
         {},
-        el('button', { type: 'button', class: 'link', onclick: () => caricaDaDataUrl(bandieraEsempio()) }, 'Prova con una bandiera di esempio')
+        el('button', { type: 'button', class: 'link', onclick: () => caricaDaDataUrl(bandieraEsempio()) }, t('ui.bandiera.esempio'))
       ),
       zonaMessaggio
     );
 
     contenitore.append(
-      el('h2', {}, '1 · La bandiera'),
-      el(
-        'p',
-        { class: 'intro' },
-        'Carica l\'immagine della bandiera: ne estraggo i colori e poi, con alcune domande, la interpretiamo insieme.'
-      ),
+      el('h2', {}, t('ui.bandiera.titolo')),
+      el('p', { class: 'intro' }, t('ui.bandiera.intro')),
       zona
     );
 
     if (stato.immagine) {
-      contenitore.append(el('div', { class: 'anteprima' }, el('img', { src: stato.immagine, alt: 'La bandiera caricata' })));
+      contenitore.append(el('div', { class: 'anteprima' }, el('img', { src: stato.immagine, alt: t('ui.bandiera.alt') })));
     }
 
     // --- Elenco colori ---
@@ -100,8 +97,8 @@ export default {
 
     if (stato.colori.length > 0) {
       contenitore.append(
-        el('h3', {}, 'I colori della bandiera'),
-        el('p', { class: 'piccolo' }, `Scegli da 1 a ${MAX_COLORI} colori da interpretare. Se il nome non ti convince, cambialo.`)
+        el('h3', {}, t('ui.bandiera.coloriTitolo')),
+        el('p', { class: 'piccolo' }, t('ui.bandiera.coloriHint', { max: MAX_COLORI }))
       );
       const lista = el('ul', { class: 'colori' });
       stato.colori.forEach((c) => {
@@ -114,7 +111,7 @@ export default {
               type: 'checkbox',
               checked: !!c.attivo,
               disabled: spento,
-              'aria-label': `Usa il colore ${c.nome}`,
+              'aria-label': t('ui.bandiera.usa', { nome: nomeColoreUI(c.nome) }),
               onchange: (e) => {
                 c.attivo = e.target.checked;
                 aggiorna();
@@ -124,7 +121,7 @@ export default {
             el(
               'select',
               {
-                'aria-label': `Famiglia del colore ${c.hex}`,
+                'aria-label': t('ui.bandiera.famiglia', { hex: c.hex }),
                 onchange: (e) => {
                   const f = famiglie.find((x) => x.id === e.target.value);
                   c.famiglia = f.id;
@@ -133,9 +130,9 @@ export default {
                   aggiorna();
                 }
               },
-              famiglie.map((f) => el('option', { value: f.id, selected: f.id === c.famiglia }, f.nome))
+              famiglie.map((f) => el('option', { value: f.id, selected: f.id === c.famiglia }, nomeColoreUI(f.nome)))
             ),
-            el('span', { class: 'piccolo' }, c.quota ? `${Math.round(c.quota * 100)}% dell'immagine` : 'aggiunto a mano')
+            el('span', { class: 'piccolo' }, c.quota ? t('ui.bandiera.quota', { n: Math.round(c.quota * 100) }) : t('ui.bandiera.aMano'))
           )
         );
       });
@@ -143,12 +140,12 @@ export default {
     }
 
     // --- Colore a mano ---
-    const manuale = el('input', { type: 'color', value: '#b03030', 'aria-label': 'Colore da aggiungere' });
+    const manuale = el('input', { type: 'color', value: '#b03030', 'aria-label': t('ui.bandiera.coloreDaAggiungere') });
     contenitore.append(
       el(
         'div',
         { class: 'colore-manuale' },
-        el('span', {}, stato.colori.length ? 'Manca un colore?' : 'Niente immagine? Scegli i colori a mano.'),
+        el('span', {}, stato.colori.length ? t('ui.bandiera.manca') : t('ui.bandiera.nienteImmagine')),
         manuale,
         el(
           'button',
@@ -165,7 +162,7 @@ export default {
               aggiorna();
             }
           },
-          'Aggiungi'
+          t('ui.bandiera.aggiungi')
         )
       )
     );

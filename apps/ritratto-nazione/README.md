@@ -36,4 +36,12 @@ ritratti casuali cercando errori e doppioni. Va rilanciato dopo ogni modifica ai
 - Altri toni (diario, mito, rapporto): richiedono un set di frammenti per ciascuno.
 - Link condivisibile (oggi il ritratto si riapre con il suo numero, ma solo con le stesse scelte).
 - Editor di bandiere integrato.
-- Collegamento all'hub del repo (`apps/ritratto-nazione` da aggiungere in `js/hub.js`).
+- Traduzione del testo dei ritratti in inglese e francese (oggi i paragrafi generati restano in italiano).
+
+## Lingue (IT · EN · FR)
+
+L'interfaccia usa il modulo condiviso `js/core/i18n.js` (selettore in alto a destra, scelta condivisa con l'hub).
+- `messages.js`: testi dell'interfaccia (`ui.*`, in it/en/fr) e traduzioni delle etichette del quiz (`q.*`, solo en/fr: in italiano vale il testo dei JSON in `data/`).
+- `lib/chiavi.js`: costruisce le chiavi `q.*` a partire dai JSON; `lib/lingua.js`: nomi dei colori, articoli e titoli del ritratto tradotti.
+- I paragrafi generati (frammenti in `data/`) restano in italiano: una nota lo spiega a chi usa un'altra lingua.
+- `node tools/check-i18n.mjs` verifica che ogni etichetta dei JSON abbia la sua traduzione.

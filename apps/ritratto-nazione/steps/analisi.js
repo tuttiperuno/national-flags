@@ -2,12 +2,14 @@
 // Quattro macro-aree: colori, geometria, simbolo, stile.
 
 import { el, gruppoRadio, grigliaCarte } from '../lib/dom.js';
-import { articolo, cap } from '../lib/testo.js';
+import { cap } from '../lib/testo.js';
+import { t, tOr } from '../../../js/core/i18n.js';
+import { Q } from '../lib/chiavi.js';
+import { nomeConArticolo } from '../lib/lingua.js';
 import { coloriAttivi } from '../lib/generator.js';
 
 export default {
   id: 'analisi',
-  titolo: 'Analisi',
 
   valido(s) {
     const colori = coloriAttivi(s).every((c) => s.sceltaColori[c.hex]);
@@ -21,22 +23,22 @@ export default {
     const S = dati.struttura;
 
     contenitore.append(
-      el('h2', {}, '2 · Che cosa dice la bandiera?'),
-      el('p', { class: 'intro' }, 'Rispondi come se tu fossi lo storico di questa nazione. Ogni scelta diventa un tassello del suo ritratto.')
+      el('h2', {}, t('ui.analisi.titolo')),
+      el('p', { class: 'intro' }, t('ui.analisi.intro'))
     );
 
     // ---------- A. Colori ----------
-    const sezA = el('section', { class: 'blocco' }, el('h3', {}, 'A · I colori'), el('p', { class: 'sottotitolo' }, "L'anima e il territorio"));
+    const sezA = el('section', { class: 'blocco' }, el('h3', {}, t('ui.analisi.a')), el('p', { class: 'sottotitolo' }, t('ui.analisi.aSotto')));
     coloriAttivi(stato).forEach((c) => {
       const fam = dati.colori.famiglie.find((f) => f.id === c.famiglia);
       sezA.append(
         el(
           'div',
           { class: 'domanda' },
-          el('h4', {}, el('span', { class: 'campione', style: { background: c.hex } }), `${cap(articolo(c.nome))} rappresenta:`),
+          el('h4', {}, el('span', { class: 'campione', style: { background: c.hex } }), t('ui.analisi.colore', { C: cap(nomeConArticolo(c.nome)) })),
           gruppoRadio({
             nome: 'col-' + c.hex,
-            opzioni: fam.opzioni,
+            opzioni: fam.opzioni.map((o) => ({ id: o.id, etichetta: tOr(Q.coloreOpzione(fam.id, o.id), o.etichetta) })),
             valore: stato.sceltaColori[c.hex],
             onScelta: (id) => {
               stato.sceltaColori[c.hex] = id;
@@ -48,11 +50,11 @@ export default {
     });
 
     // ---------- B. Geometria ----------
-    const sezB = el('section', { class: 'blocco' }, el('h3', {}, 'B · La geometria'), el('p', { class: 'sottotitolo' }, 'La struttura sociale'));
+    const sezB = el('section', { class: 'blocco' }, el('h3', {}, t('ui.analisi.b')), el('p', { class: 'sottotitolo' }, t('ui.analisi.bSotto')));
     sezB.append(
-      el('h4', {}, 'Com\'è divisa la bandiera?'),
+      el('h4', {}, t('ui.analisi.bDomanda')),
       grigliaCarte({
-        carte: S.geometrie.map((g) => ({ id: g.id, titolo: g.nome, svg: g.svg })),
+        carte: S.geometrie.map((g) => ({ id: g.id, titolo: tOr(Q.geometriaNome(g.id), g.nome), svg: g.svg })),
         valore: stato.geometria,
         onScelta: (id) => {
           if (id !== stato.geometria) {
@@ -69,10 +71,10 @@ export default {
         el(
           'div',
           { class: 'domanda' },
-          el('h4', {}, geom.domanda),
+          el('h4', {}, tOr(Q.geometriaDomanda(geom.id), geom.domanda)),
           gruppoRadio({
             nome: 'geometria-significato',
-            opzioni: geom.opzioni,
+            opzioni: geom.opzioni.map((o) => ({ id: o.id, etichetta: tOr(Q.geometriaOpzione(geom.id, o.id), o.etichetta) })),
             valore: stato.significatoGeometria,
             onScelta: (id) => {
               stato.significatoGeometria = id;
@@ -84,11 +86,11 @@ export default {
     }
 
     // ---------- C. Simbolo ----------
-    const sezC = el('section', { class: 'blocco' }, el('h3', {}, 'C · Il simbolo centrale'), el('p', { class: 'sottotitolo' }, "L'identità"));
+    const sezC = el('section', { class: 'blocco' }, el('h3', {}, t('ui.analisi.c')), el('p', { class: 'sottotitolo' }, t('ui.analisi.cSotto')));
     sezC.append(
-      el('h4', {}, 'C\'è un emblema?'),
+      el('h4', {}, t('ui.analisi.cDomanda')),
       grigliaCarte({
-        carte: [{ id: 'nessuno', titolo: 'Nessun simbolo' }, ...S.simboli.map((s) => ({ id: s.id, titolo: s.nome }))],
+        carte: [{ id: 'nessuno', titolo: t('ui.analisi.nessuno') }, ...S.simboli.map((s) => ({ id: s.id, titolo: tOr(Q.simbolo(s.id), s.nome) }))],
         valore: stato.simbolo,
         onScelta: (id) => {
           stato.simbolo = id;
@@ -109,10 +111,10 @@ export default {
         el(
           'div',
           { class: 'domanda' },
-          el('h4', {}, S.ruoli.domanda),
+          el('h4', {}, tOr(Q.ruoloDomanda, S.ruoli.domanda)),
           gruppoRadio({
             nome: 'ruolo',
-            opzioni: ruoli,
+            opzioni: ruoli.map((r) => ({ id: r.id, etichetta: tOr(Q.ruolo(r.id), r.etichetta) })),
             valore: stato.ruolo,
             onScelta: (id) => {
               stato.ruolo = id;
@@ -123,10 +125,10 @@ export default {
         el(
           'div',
           { class: 'domanda' },
-          el('h4', {}, S.posizioni.domanda),
+          el('h4', {}, tOr(Q.posizioneDomanda, S.posizioni.domanda)),
           gruppoRadio({
             nome: 'posizione',
-            opzioni: S.posizioni.opzioni,
+            opzioni: S.posizioni.opzioni.map((p) => ({ id: p.id, etichetta: tOr(Q.posizione(p.id), p.etichetta) })),
             valore: stato.posizione,
             onScelta: (id) => {
               stato.posizione = id;
@@ -141,15 +143,15 @@ export default {
     const sezD = el(
       'section',
       { class: 'blocco' },
-      el('h3', {}, 'D · Lo stile'),
-      el('p', { class: 'sottotitolo' }, "L'epoca"),
+      el('h3', {}, t('ui.analisi.d')),
+      el('p', { class: 'sottotitolo' }, t('ui.analisi.dSotto')),
       el(
         'div',
         { class: 'domanda' },
-        el('h4', {}, S.stili.domanda),
+        el('h4', {}, tOr(Q.stileDomanda, S.stili.domanda)),
         gruppoRadio({
           nome: 'stile',
-          opzioni: S.stili.opzioni,
+          opzioni: S.stili.opzioni.map((o) => ({ id: o.id, etichetta: tOr(Q.stile(o.id), o.etichetta) })),
           valore: stato.stile,
           onScelta: (id) => {
             stato.stile = id;

@@ -1,10 +1,11 @@
 // Fase 3 - Tono e nome.
 
 import { el, grigliaCarte } from '../lib/dom.js';
+import { t, tOr } from '../../../js/core/i18n.js';
+import { Q } from '../lib/chiavi.js';
 
 export default {
   id: 'tono',
-  titolo: 'Tono e nome',
 
   valido: (s) => Boolean(s.tono && s.sonorita),
 
@@ -12,20 +13,20 @@ export default {
     const { stato, dati, aggiorna } = ctx;
 
     contenitore.append(
-      el('h2', {}, '3 · Tono e nome'),
-      el('p', { class: 'intro' }, 'Scegli la voce con cui la nazione verrà raccontata e come deve suonare il suo nome.')
+      el('h2', {}, t('ui.tono.titolo')),
+      el('p', { class: 'intro' }, t('ui.tono.intro'))
     );
 
     // Tono
     contenitore.append(
-      el('h3', {}, 'Il registro narrativo'),
+      el('h3', {}, t('ui.tono.registro')),
       grigliaCarte({
-        carte: dati.toni.toni.map((t) => ({
-          id: t.id,
-          titolo: t.nome,
-          sotto: t.descrizione,
-          disabilitata: !t.disponibile,
-          nota: t.disponibile ? null : 'in arrivo'
+        carte: dati.toni.toni.map((tn) => ({
+          id: tn.id,
+          titolo: tOr(Q.tonoNome(tn.id), tn.nome),
+          sotto: tOr(Q.tonoDescrizione(tn.id), tn.descrizione),
+          disabilitata: !tn.disponibile,
+          nota: tn.disponibile ? null : t('ui.tono.inArrivo')
         })),
         valore: stato.tono,
         onScelta: (id) => {
@@ -37,9 +38,9 @@ export default {
 
     // Sonorità
     contenitore.append(
-      el('h3', {}, 'La sonorità del nome'),
+      el('h3', {}, t('ui.tono.sonorita')),
       grigliaCarte({
-        carte: dati.nomi.sonorita.map((s) => ({ id: s.id, titolo: s.nome, sotto: `es. ${s.esempio}` })),
+        carte: dati.nomi.sonorita.map((s) => ({ id: s.id, titolo: tOr(Q.sonorita(s.id), s.nome), sotto: t('ui.tono.esempio', { esempio: s.esempio }) })),
         valore: stato.sonorita,
         onScelta: (id) => {
           stato.sonorita = id;
@@ -50,31 +51,31 @@ export default {
 
     // Nome ed etnonimo facoltativi
     contenitore.append(
-      el('h3', {}, 'Il nome (facoltativo)'),
+      el('h3', {}, t('ui.tono.nomeTitolo')),
       el(
         'div',
         { class: 'campi' },
         el(
           'label',
           {},
-          'Nome della nazione',
+          t('ui.tono.nomeNazione'),
           el('input', {
             type: 'text',
             maxlength: '40',
             value: stato.nomeNazione,
-            placeholder: 'Lascia vuoto per generarlo',
+            placeholder: t('ui.tono.nomeNazionePh'),
             oninput: (e) => (stato.nomeNazione = e.target.value)
           })
         ),
         el(
           'label',
           {},
-          'Come si chiamano gli abitanti (plurale)',
+          t('ui.tono.etnonimo'),
           el('input', {
             type: 'text',
             maxlength: '40',
             value: stato.etnonimo,
-            placeholder: 'Lascia vuoto per ricavarlo dal nome',
+            placeholder: t('ui.tono.etnonimoPh'),
             oninput: (e) => (stato.etnonimo = e.target.value)
           })
         )
@@ -87,7 +88,7 @@ export default {
           checked: stato.ipocrisia,
           onchange: (e) => (stato.ipocrisia = e.target.checked)
         }),
-        el('span', {}, "C'è un'ipocrisia di fondo? ", el('small', {}, 'Aggiunge un paragrafo sulle contraddizioni tra ciò che la bandiera proclama e ciò che il paese fa.'))
+        el('span', {}, t('ui.tono.ipocrisia'), el('small', {}, t('ui.tono.ipocrisiaNota')))
       )
     );
   }

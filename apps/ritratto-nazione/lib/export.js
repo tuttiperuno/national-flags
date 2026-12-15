@@ -2,6 +2,8 @@
 
 import { coloriAttivi } from './generator.js';
 import { cap } from './testo.js';
+import { t, getLang } from '../../../js/core/i18n.js';
+import { nomeColoreUI } from './lingua.js';
 
 const FONT = "Georgia, 'Times New Roman', serif";
 const COL = { carta: '#f4ecd6', inchiostro: '#2b2a28', accento: '#7a2e22', tenue: '#6b5d45', filo: '#8a6d3b' };
@@ -79,7 +81,7 @@ function impagina(ctx, W, r, stato, img, disegna) {
   ctx.fillStyle = COL.tenue;
   ctx.font = `italic 22px ${FONT}`;
   y += 4;
-  if (disegna) ctx.fillText(`${r.sottotitolo} · ritratto n. ${r.seed}`, M, y);
+  if (disegna) ctx.fillText(t('ui.ritratto.numero', { sottotitolo: r.sottotitolo, n: r.seed }), M, y);
   y += 34;
 
   if (disegna) {
@@ -100,14 +102,14 @@ function impagina(ctx, W, r, stato, img, disegna) {
   const iw = W - M - ix;
   let iy = y;
   const dati = [
-    ['Capitale', r.capitale],
-    ['Popolo', cap(r.popolo)],
-    r.epoca ? ['Epoca', r.epoca] : null
+    [t('ui.ritratto.capitale'), r.capitale],
+    [t('ui.ritratto.popolo'), cap(r.popolo)],
+    r.epoca ? [t('ui.ritratto.epoca'), r.epoca] : null
   ].filter(Boolean);
   for (const [etichetta, valore] of dati) {
     ctx.fillStyle = COL.tenue;
     ctx.font = `bold 17px ${FONT}`;
-    if (disegna) ctx.fillText(etichetta.toUpperCase(), ix, iy);
+    if (disegna) ctx.fillText(etichetta.toLocaleUpperCase(getLang()), ix, iy);
     ctx.fillStyle = COL.inchiostro;
     ctx.font = `26px ${FONT}`;
     if (disegna) ctx.fillText(valore, ix, iy + 22);
@@ -116,13 +118,14 @@ function impagina(ctx, W, r, stato, img, disegna) {
   // colori
   ctx.fillStyle = COL.tenue;
   ctx.font = `bold 17px ${FONT}`;
-  if (disegna) ctx.fillText('COLORI', ix, iy);
+  if (disegna) ctx.fillText(t('ui.ritratto.colori').toLocaleUpperCase(getLang()), ix, iy);
   iy += 26;
   const attivi = coloriAttivi(stato);
   let cx = ix;
   ctx.font = `20px ${FONT}`;
   for (const c of attivi) {
-    const lw = ctx.measureText(c.nome).width;
+    const nomeUI = nomeColoreUI(c.nome);
+    const lw = ctx.measureText(nomeUI).width;
     if (cx + 32 + lw > ix + iw) {
       cx = ix;
       iy += 36;
@@ -133,7 +136,7 @@ function impagina(ctx, W, r, stato, img, disegna) {
       ctx.strokeStyle = 'rgba(0,0,0,0.4)';
       ctx.strokeRect(cx + 0.5, iy + 0.5, 23, 23);
       ctx.fillStyle = COL.inchiostro;
-      ctx.fillText(c.nome, cx + 32, iy + 1);
+      ctx.fillText(nomeUI, cx + 32, iy + 1);
     }
     cx += 32 + lw + 22;
   }
@@ -155,7 +158,7 @@ function impagina(ctx, W, r, stato, img, disegna) {
   // Piè di pagina
   ctx.fillStyle = COL.tenue;
   ctx.font = `italic 17px ${FONT}`;
-  if (disegna) ctx.fillText('Ritratto della Nazione · generato dalla bandiera', M, y);
+  if (disegna) ctx.fillText(t('ui.export.piede'), M, y);
   y += 24;
   return y + M - 24;
 }
