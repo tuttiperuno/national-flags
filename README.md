@@ -1,6 +1,10 @@
 ancora da riempire
 
 
+## Versione
+
+Il numero di versione in fondo alla home page si cambia in `js/core/version.js`.
+
 ## Lingue (italiano, inglese, francese)
 
 Tutte le app usano il modulo condiviso `js/core/i18n.js`. La lingua si sceglie con il selettore IT · EN · FR
